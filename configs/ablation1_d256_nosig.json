@@ -1,0 +1,37 @@
+{
+  "model": {
+    "d_model": 512,
+    "n_heads": 8,
+    "enc_layers": 8,
+    "dec_layers": 10,
+    "pred_layers": 4,
+    "state_dim": 256,
+    "pred_heads": 4,
+    "ffn_mult": 4,
+    "memory_tokens": 4,
+    "max_input_len": 192,
+    "max_target_len": 32,
+    "grad_checkpoint": true
+  },
+  "stage1": {
+    "epochs": 12,
+    "batch_nodes": 32,
+    "views_per_state": 5,
+    "sigreg_weight": 0.25,
+    "sigreg_slices": 256,
+    "grad_clip": 1.0
+  },
+  "stage2": {
+    "epochs": 80,
+    "batch_groups": 40,
+    "sigreg_weight": 0.0,
+    "sigreg_slices": 256,
+    "sigreg_scale_by_n": false,
+    "smooth_l1_beta": 1.0
+  },
+  "stage3": {
+    "epochs": 10,
+    "batch_size": 64,
+    "noise_mult": 1.0
+  }
+}
