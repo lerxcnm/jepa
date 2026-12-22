@@ -1,0 +1,65 @@
+{
+  "phase": 2,
+  "best_epoch": 1,
+  "best_val_nll": 2.5325581735115006,
+  "calibrated_noise_std": 0.0712999623784077,
+  "noise_std": 0.0712999623784077,
+  "parameter_counts": {
+    "llm_base": 136957248,
+    "projector": 4793856,
+    "lora": 2442240,
+    "trainable_this_phase": 7236096
+  },
+  "token_stats": {
+    "n_train": 22500,
+    "n_val": 2500,
+    "hist_mean": 211.95017777777778,
+    "hist_max": 256,
+    "target_mean": 76.82297777777778,
+    "target_max": 160,
+    "total_mean": 288.77315555555555,
+    "total_max": 416,
+    "tokenize_s": 21.002063989639282
+  },
+  "config": {
+    "data": "data/real",
+    "run": "runs/real_pt_planner",
+    "frozen_source": "runs/real_pt_d128",
+    "latent_dir": "data/real/latents",
+    "device": "auto",
+    "phase": 2,
+    "init_from": "runs/real_pt_planner/planner_phase1_best.pt",
+    "state_dim": 128,
+    "n_prefix": 16,
+    "hist_turns": 4,
+    "hist_tokens": 256,
+    "target_max": 160,
+    "epochs": 1,
+    "micro_batch": 16,
+    "grad_accum": 1,
+    "proj_lr": 0.0005,
+    "lora_lr": 0.0005,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "noise_std": null,
+    "val_nll_batch": 8,
+    "val_limit": 0,
+    "eval_seed": 99,
+    "seed": 2029,
+    "max_steps": 0,
+    "log_every": 50
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "opt_steps": 1407,
+      "train_ce": 2.4529344888129976,
+      "val_nll": 2.5325581735115006,
+      "val_ppl": 12.585661295245028,
+      "val_tokens": 190428,
+      "epoch_time_s": 745.322592496872,
+      "val_nll_time_s": 39.53001308441162,
+      "lr": 5e-05
+    }
+  ]
+}

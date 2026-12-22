@@ -1,0 +1,98 @@
+{
+  "experiment": "jepa_planner_smollm",
+  "branch": "exp/jepa-planner-smollm",
+  "frozen_source_run": "runs/real_pt_d128",
+  "frozen_components": [
+    "Stage 1: sentence-transformers/all-MiniLM-L6-v2 + InfoNCE projection head (128-d)",
+    "Stage 2: K=32 VQ-IDM + 3.22M causal history predictor",
+    "Stage 2: policy checkpoint (retained; used for autonomous rollouts only)"
+  ],
+  "planner": {
+    "base_model": "HuggingFaceTB/SmolLM2-135M",
+    "base_dtype": "bfloat16",
+    "base_trainable": false,
+    "raw_history_turns": 4,
+    "raw_history_token_budget": 256,
+    "system_token_budget": 48,
+    "sequence_layout": "raw history token embeddings -> 16 soft prefix token embeddings -> target token embeddings",
+    "loss_mask": "target tokens only (history and prefix labels -100)",
+    "n_prefix_tokens": 16,
+    "prefix_projector": {
+      "shape": "128 -> Linear(512) -> GELU -> Linear(16 * 576)",
+      "params": 4793856,
+      "dtype": "float32",
+      "zero_anchor": "P(z) = MLP(z) - exp(-||z||^2 / sigma^2) * MLP(0), sigma=0.03; correction is numerically zero for all observed latents (minimum observed norm 0.315, gate ~1e-48) and z=0 maps to exact zero soft-prefix embeddings"
+    },
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+      "params": 2442240,
+      "dtype": "float32 adapters on frozen bf16 base"
+    },
+    "total_stack_params": 168468192
+  },
+  "phase1": {
+    "purpose": "frozen-SmolLM2 prefix alignment, zero noise",
+    "epochs": 3,
+    "train_latents": "clean Oracle target_mean",
+    "noise_std": 0.0,
+    "optimizer": "AdamW",
+    "lr": {"prefix_projector": 0.001},
+    "weight_decay": 0.01,
+    "micro_batch": 16,
+    "grad_accum": 1,
+    "effective_batch": 16,
+    "scheduler": "cosine with 3% warmup",
+    "grad_clip": 1.0,
+    "max_target_tokens": 160,
+    "checkpoint_selection": "best NPCv2 val token NLL",
+    "result": {"best_epoch": 3, "val_nll": 2.5790, "val_ppl": 13.18}
+  },
+  "phase2": {
+    "purpose": "light LoRA adaptation with calibrated Stage 2 noise",
+    "init_from": "runs/real_pt_planner/planner_phase1_best.pt",
+    "epochs": 1,
+    "train_latents": "Oracle target_mean + Gaussian noise std=0.0713 (Stage 2 val residual std)",
+    "noise_std": 0.0713,
+    "optimizer": "AdamW",
+    "lr": {"prefix_projector": 0.0005, "lora": 0.0005},
+    "weight_decay": 0.01,
+    "micro_batch": 16,
+    "grad_accum": 1,
+    "effective_batch": 16,
+    "scheduler": "cosine with 3% warmup",
+    "grad_clip": 1.0,
+    "seed": 2029,
+    "result": {"best_epoch": 1, "val_nll": 2.5326, "val_ppl": 12.59}
+  },
+  "evaluation": {
+    "splits": {"npc_val": 2500, "limarp_ood": 2983},
+    "modes": ["oracle", "predicted", "shuffled_latent", "zero_latent"],
+    "predicted_latent_definition": "frozen Stage 2 Predictor(history latents, E[k]) with k = frozen IDM-inferred code from true target",
+    "zero_latent_definition": "zero Stage 3 latent input; with the zero-anchored projector this gives exact zero soft-prefix embeddings",
+    "metrics": ["token NLL", "perplexity", "split-mean-centered semantic cosine"],
+    "centered_semantic": "subtract split target_orig mean from both decoded and target embeddings, then L2-normalize and cosine; 300-example deterministic subset, greedy decode max 96 tokens",
+    "eval_seed": 99,
+    "result_summary": {
+      "val_nll": {"oracle": 2.5326, "predicted": 2.5874, "shuffled": 2.6273, "zero": 2.7221},
+      "val_centered_semantic": {"oracle": 0.3379, "predicted": 0.2979, "shuffled": 0.2563, "zero": 0.2394},
+      "ood_nll": {"oracle": 3.0861, "predicted": 3.1121, "shuffled": 3.1143, "zero": 3.1353},
+      "ood_centered_semantic": {"oracle": 0.6535, "predicted": 0.6555, "shuffled": 0.6414, "zero": 0.5678},
+      "required_stage3_controls_pass": true
+    },
+    "qualitative": {
+      "val_examples": "first 5 safe val examples (indices 0-4); oracle vs predicted latent; temp=0.8, top_p=0.9, repetition_penalty=1.15, max_new=120",
+      "rollouts": "3 autonomous 4-turn re-encoded rollouts, same sampling params, frozen policy chooses k",
+      "counterfactual": "same 5 fixed val contexts; exact same raw history and history latents; swap only VQ code k across 3 active val codes [10, 23, 29]; paired sampling seed per context; printed side by side"
+    }
+  },
+  "artifacts": {
+    "run_dir": "runs/real_pt_planner",
+    "checkpoint": "runs/real_pt_planner/planner_final.pt (copied to planner_decoder.pt)",
+    "phase1_metrics": "reports/jepa_planner_smollm_phase1_metrics.json",
+    "phase2_metrics": "reports/jepa_planner_smollm_phase2_metrics.json",
+    "eval": "reports/jepa_planner_smollm_eval.json",
+    "qualitative": "reports/jepa_planner_smollm_qualitative.json"
+  }
+}

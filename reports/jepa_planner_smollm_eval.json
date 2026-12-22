@@ -1,0 +1,339 @@
+{
+  "_meta": {
+    "checkpoint": "runs/real_pt_planner/planner_decoder.pt",
+    "checkpoint_config": {
+      "n_prefix": 16,
+      "lora_r": 8,
+      "lora_alpha": 16,
+      "phase": 2,
+      "state_dim": 128,
+      "hist_turns": 4,
+      "hist_tokens": 256,
+      "target_max": 160,
+      "zero_anchor_prefix": true,
+      "zero_anchor_sigma": 0.03
+    },
+    "eval_samples": 300,
+    "eval_seed": 99,
+    "hist_turns": 4,
+    "hist_tokens": 256,
+    "target_max": 160,
+    "latent_centering": "raw",
+    "planner_input_dim": 128,
+    "semantic_metric": "cosine(normalize(encode(text) - split_mean(target_orig)), normalize(target_orig - split_mean(target_orig)))"
+  },
+  "val": {
+    "split": "val",
+    "n": 2500,
+    "stage1": {
+      "n_targets": 2500,
+      "n_views": 3,
+      "dim": 128,
+      "geometry": {
+        "n": 7500,
+        "dim": 128,
+        "rank_fraction": 0.569551408290863,
+        "mean_offdiag_cosine": 0.05302319675683975,
+        "std_per_dim_mean": 0.08769887685775757,
+        "std_per_dim_min": 0.07190841436386108,
+        "fraction_dead_dims_lt_0.05": 0.0,
+        "gaussian_rank_fraction": 0.9401285648345947,
+        "gaussian_mean_offdiag_cosine": -0.000486466073198244
+      },
+      "same_target_view_retrieval_top1": 0.9725333452224731,
+      "retrieval_chance": 0.00026670222696359517,
+      "projector_drift": {
+        "mean_cosine": 1.0,
+        "mean_relative_l2": 0.0
+      }
+    },
+    "stage2": {
+      "n": 2500,
+      "mse_pred": 0.0050836848095059395,
+      "smooth_l1_pred": 0.0025418424047529697,
+      "mse_nochange": 0.01026268769055605,
+      "r2_vs_nochange": 0.5046439136812029,
+      "cosine_pred": 0.5230509042739868,
+      "mse_shuffled_history": 0.0085846446454525,
+      "shuffled_over_normal_mse": 1.688665794031948,
+      "cosine_shuffled_history": 0.09270437806844711,
+      "active_codes": 32,
+      "code_perplexity": 30.57027816772461,
+      "code_counts": [
+        105,
+        103,
+        58,
+        69,
+        68,
+        108,
+        93,
+        59,
+        97,
+        46,
+        93,
+        65,
+        74,
+        94,
+        60,
+        88,
+        70,
+        164,
+        45,
+        53,
+        67,
+        52,
+        97,
+        78,
+        47,
+        99,
+        92,
+        84,
+        81,
+        76,
+        69,
+        46
+      ],
+      "residual_std": 0.07129996360101412
+    },
+    "policy": {
+      "top1": 0.11760000139474869,
+      "top3": 0.266400009393692,
+      "ce": 3.1828274726867676,
+      "mean_entropy_nats": 3.2017886638641357,
+      "mean_max_prob": 0.10382521897554398,
+      "sampled_active_codes": 32
+    },
+    "stage3": {
+      "nll": {
+        "oracle": {
+          "token_nll": 2.532591109310173,
+          "perplexity": 12.586075820877936,
+          "tokens": 190428
+        },
+        "predicted": {
+          "token_nll": 2.5873614081446092,
+          "perplexity": 13.294646137672098,
+          "tokens": 190428
+        },
+        "shuffled_latent": {
+          "token_nll": 2.62726342336771,
+          "perplexity": 13.835855169561032,
+          "tokens": 190428
+        },
+        "zero_latent": {
+          "token_nll": 2.7221232820797185,
+          "perplexity": 15.212588594299362,
+          "tokens": 190428
+        }
+      },
+      "semantic": {
+        "oracle": {
+          "mean_cosine": 0.33787038922309875,
+          "median_cosine": 0.30016809701919556
+        },
+        "predicted": {
+          "mean_cosine": 0.2979166805744171,
+          "median_cosine": 0.2598937451839447
+        },
+        "shuffled_latent": {
+          "mean_cosine": 0.2563127279281616,
+          "median_cosine": 0.22312957048416138
+        },
+        "zero_latent": {
+          "mean_cosine": 0.23943011462688446,
+          "median_cosine": 0.20940394699573517
+        }
+      },
+      "decoded_preview": {
+        "oracle": [
+          "\"That is a very good point, I have never seen a spell that could do that.\" The Director was looking at the Doctor with a look of concern. \"I have never seen a spell that could do that, but I have seen a spell that could do that. I have seen a spell that could do that, and I have seen a spell that could do that. I have seen a spell that could do that, and I have seen a spell that could do that",
+          "*I look at Natalya's face and feel a sense of relief. I am so glad that Natalya had the courage to ask me out. I am so glad that Natalya had the courage to ask me out. I am so glad that Natalya had the courage to ask me out. I am so glad that Natalya had the courage to ask me out. I am so glad that Natalya had the courage to ask me out."
+        ],
+        "predicted": [
+          "\"Slow? That's... *very* slow, but it's not... *very* slow. It's... *very* slow, but it's *very* effective.\" The Director was looking at Diego with a look of concern. \"You know, I've never seen a spell that could kill someone in such a slow, painful way. It's... *very* slow, but it's *very* effective.\" The Director was looking at Diego with a look",
+          "*I look at Natalya's face and see a look of surprise. I can't believe that Natalya would have said that. I am so surprised that Natalya would have said that. I am so surprised that Natalya would have said that. I am so surprised that Natalya would have said that. I am so surprised that Natalya would have said that. I am so surprised that Natalya would have said that. I am"
+        ],
+        "shuffled_latent": [
+          "Reyne: \"Slow, not excruciatingly slow?\" The Director's eyes widened in surprise. \"Slow enough to be painful, but not so slow that it would be too painful to kill someone?\" The scientist's eyes widened in surprise. \"Slow enough to be painful, but not so slow that it would be too painful to kill someone?\" The Director's eyes widened in surprise. \"Slow enough to be painful, but not so slow that it would be",
+          "*I look at Natalya's message again. I can feel my heart start to race again. I can feel my heart beating faster. I can feel my heart beating faster. I can feel my heart beating faster. I can feel my heart beating faster. I can feel my heart beating faster. I can feel my heart beating faster. I can feel my heart beating faster. I can feel my heart beating faster. I can feel my heart beating faster. I can feel"
+        ],
+        "zero_latent": [
+          "\n\n\"I'm sorry, I'm not sure I understand what you're saying.\" The Director said, his voice was a little bit... *shaky* and a little bit... *shaky* and a little bit... *shaky* and a little bit... *shaky* and a little bit... *shaky* and a little bit... *shaky* and a little bit... *shaky* and a little bit... *shaky*",
+          "\n\n*I look at Natalya's face. She is a bit surprised by the sudden change in Natalya's expression. She is a bit confused by the sudden change in Natalya's expression. She is a bit confused by the sudden change in Natalya's expression. She is a bit confused by the sudden change in Natalya's expression. She is a bit confused by the sudden change in Natalya's expression. She is a bit"
+        ]
+      }
+    },
+    "gates": {
+      "stage1_rank_at_least_0.5": true,
+      "stage1_cross_view_retrieval_at_least_0.5": true,
+      "stage2_active_at_least_half_codes": true,
+      "stage2_perplexity_at_least_half_codes": true,
+      "stage2_shuffled_history_error_at_least_2x": false,
+      "stage2_r2_vs_nochange_positive": true,
+      "stage3_predicted_nll_lower_than_shuffled": true,
+      "stage3_predicted_nll_lower_than_zero": true,
+      "stage3_oracle_nll_lower_than_predicted": true,
+      "stage3_predicted_semantic_above_shuffled_and_zero": true,
+      "stage3_shuffled_zero_semantic_drop_0.1": false,
+      "stage3_shuffled_zero_nll_gap_0.5": false
+    },
+    "all_pass": false
+  },
+  "ood": {
+    "split": "ood",
+    "n": 2983,
+    "stage1": {
+      "n_targets": 2983,
+      "n_views": 3,
+      "dim": 128,
+      "geometry": {
+        "n": 8949,
+        "dim": 128,
+        "rank_fraction": 0.35522589087486267,
+        "mean_offdiag_cosine": 0.023071790114045143,
+        "std_per_dim_mean": 0.07658021152019501,
+        "std_per_dim_min": 0.06138492375612259,
+        "fraction_dead_dims_lt_0.05": 0.0,
+        "gaussian_rank_fraction": 0.9401285648345947,
+        "gaussian_mean_offdiag_cosine": -0.000486466073198244
+      },
+      "same_target_view_retrieval_top1": 0.9795507788658142,
+      "retrieval_chance": 0.00022351363433169424,
+      "projector_drift": {
+        "mean_cosine": 1.0,
+        "mean_relative_l2": 0.0
+      }
+    },
+    "stage2": {
+      "n": 2983,
+      "mse_pred": 0.0029320286121219397,
+      "smooth_l1_pred": 0.0014660143060609698,
+      "mse_nochange": 0.003453120356425643,
+      "r2_vs_nochange": 0.15090459946872237,
+      "cosine_pred": 0.7843372225761414,
+      "mse_shuffled_history": 0.008293651044368744,
+      "shuffled_over_normal_mse": 2.8286391920188465,
+      "cosine_shuffled_history": 0.29283079504966736,
+      "active_codes": 27,
+      "code_perplexity": 10.475820541381836,
+      "code_counts": [
+        9,
+        25,
+        93,
+        0,
+        963,
+        224,
+        197,
+        2,
+        13,
+        11,
+        21,
+        2,
+        3,
+        0,
+        92,
+        133,
+        12,
+        213,
+        19,
+        7,
+        0,
+        1,
+        142,
+        3,
+        0,
+        23,
+        206,
+        63,
+        92,
+        411,
+        3,
+        0
+      ],
+      "residual_std": 0.05414820968528821
+    },
+    "policy": {
+      "top1": 0.2158900499343872,
+      "top3": 0.49849146604537964,
+      "ce": 2.664306640625,
+      "mean_entropy_nats": 3.0969560146331787,
+      "mean_max_prob": 0.12266555428504944,
+      "sampled_active_codes": 32
+    },
+    "stage3": {
+      "nll": {
+        "oracle": {
+          "token_nll": 3.086053400193379,
+          "perplexity": 21.890514172775507,
+          "tokens": 289503
+        },
+        "predicted": {
+          "token_nll": 3.112147846847422,
+          "perplexity": 22.469253124222544,
+          "tokens": 289503
+        },
+        "shuffled_latent": {
+          "token_nll": 3.1142592948264185,
+          "perplexity": 22.51674590494477,
+          "tokens": 289503
+        },
+        "zero_latent": {
+          "token_nll": 3.135318717449635,
+          "perplexity": 22.99596388914718,
+          "tokens": 289503
+        }
+      },
+      "semantic": {
+        "oracle": {
+          "mean_cosine": 0.6535202264785767,
+          "median_cosine": 0.6599356532096863
+        },
+        "predicted": {
+          "mean_cosine": 0.6554862260818481,
+          "median_cosine": 0.6682246327400208
+        },
+        "shuffled_latent": {
+          "mean_cosine": 0.641434371471405,
+          "median_cosine": 0.6534532308578491
+        },
+        "zero_latent": {
+          "mean_cosine": 0.5677984952926636,
+          "median_cosine": 0.5663362741470337
+        }
+      },
+      "decoded_preview": {
+        "oracle": [
+          "FIRST: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST",
+          "FIRST: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST"
+        ],
+        "predicted": [
+          "FIRST: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST>: <FIRST",
+          "FIRST: A 15 years old teenage lynx girl, with long, flowing fur that adds to her overall allure store and be back in like less than twenty minutes. But in all honesty <SECOND> didn't just want to go to the drug store, there was a reason he wanted to try and convince her that it was a good idea to do a little more than that. When she pounced him however, those thoughts became secondary in his mind to the"
+        ],
+        "shuffled_latent": [
+          "FIRST: A young, innocent 9-year-old girl of small stature and undeveloped due to her age. She <SECOND> was quite thickheaded in many regards, and now as well, the teenager did not even think about stopping, even as <FIRST> dug his nails into her faster now, deeper into her tight snatch, his thumb massaging her supple flesh. \"Damn, you're one hot girl... You're so sexy",
+          "FIRST: <FIRST>: A 15 year old teenage lynx girl, with long, flowing fur that adds to her overall allure store and be back in like less than twenty minutes. But in all honesty <SECOND> didn't just want to go to the drug store, there was a reason he wanted to try and convince her that it was a good idea to do a little more than that. When she pounced him however, those thoughts became secondary"
+        ],
+        "zero_latent": [
+          "\n\n\"I'm not going to stop, you know?\"\n\n\"I'm not going to stop, you know?\"\n\n\"I'm not going to stop, you know?\"\n\n\"I'm not going to stop, you know?\"\n\n\"I'm not going to stop, you know?\"\n\n\"I'm not going to stop, you know?\"\n\n\"I'm not going to stop, you know?\"\n\n\"I'm",
+          "\n\nThe next few minutes were spent in a state of intense excitement. Leaning back his claws dug into the carpet for a moment when she actually took his cock into her mouth he was sure he was going to die from the intense pleasure each flick of her tongue caused him. His tail patted against the ground for a moment and one hand raised to his sisters head keeping her locked onto his cock there was no way he wanted this to end.\n\nThe next few minutes"
+        ]
+      }
+    },
+    "gates": {
+      "stage1_rank_at_least_0.5": false,
+      "stage1_cross_view_retrieval_at_least_0.5": true,
+      "stage2_active_at_least_half_codes": true,
+      "stage2_perplexity_at_least_half_codes": false,
+      "stage2_shuffled_history_error_at_least_2x": true,
+      "stage2_r2_vs_nochange_positive": true,
+      "stage3_predicted_nll_lower_than_shuffled": true,
+      "stage3_predicted_nll_lower_than_zero": true,
+      "stage3_oracle_nll_lower_than_predicted": true,
+      "stage3_predicted_semantic_above_shuffled_and_zero": true,
+      "stage3_shuffled_zero_semantic_drop_0.1": false,
+      "stage3_shuffled_zero_nll_gap_0.5": false
+    },
+    "all_pass": false
+  }
+}

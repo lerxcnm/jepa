@@ -1,0 +1,87 @@
+{
+  "phase": 1,
+  "best_epoch": 3,
+  "best_val_nll": 2.579018660393164,
+  "calibrated_noise_std": 0.0712999623784077,
+  "noise_std": 0.0,
+  "parameter_counts": {
+    "llm_base": 134515008,
+    "projector": 4793856,
+    "lora": 0,
+    "trainable_this_phase": 4793856
+  },
+  "token_stats": {
+    "n_train": 22500,
+    "n_val": 2500,
+    "hist_mean": 211.95017777777778,
+    "hist_max": 256,
+    "target_mean": 76.82297777777778,
+    "target_max": 160,
+    "total_mean": 288.77315555555555,
+    "total_max": 416,
+    "tokenize_s": 20.981359004974365
+  },
+  "config": {
+    "data": "data/real",
+    "run": "runs/real_pt_planner",
+    "frozen_source": "runs/real_pt_d128",
+    "latent_dir": "data/real/latents",
+    "device": "auto",
+    "phase": 1,
+    "init_from": "",
+    "state_dim": 128,
+    "n_prefix": 16,
+    "hist_turns": 4,
+    "hist_tokens": 256,
+    "target_max": 160,
+    "epochs": 3,
+    "micro_batch": 16,
+    "grad_accum": 1,
+    "proj_lr": 0.001,
+    "lora_lr": 0.0005,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "noise_std": 0.0,
+    "val_nll_batch": 8,
+    "val_limit": 0,
+    "eval_seed": 99,
+    "seed": 2029,
+    "max_steps": 0,
+    "log_every": 50
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "opt_steps": 1407,
+      "train_ce": 2.635523295012788,
+      "val_nll": 2.619127944352524,
+      "val_ppl": 13.723750491114268,
+      "val_tokens": 190428,
+      "epoch_time_s": 403.1189880371094,
+      "val_nll_time_s": 20.163172721862793,
+      "lr": 0.0007996297329664231
+    },
+    {
+      "epoch": 2,
+      "opt_steps": 2814,
+      "train_ce": 2.5587404263976965,
+      "val_nll": 2.5880366031603277,
+      "val_ppl": 13.303625647599029,
+      "val_tokens": 190428,
+      "epoch_time_s": 347.34998631477356,
+      "val_nll_time_s": 19.580021381378174,
+      "lr": 0.0003376717075705529
+    },
+    {
+      "epoch": 3,
+      "opt_steps": 4221,
+      "train_ce": 2.51513973541436,
+      "val_nll": 2.579018660393164,
+      "val_ppl": 13.18419363781022,
+      "val_tokens": 190428,
+      "epoch_time_s": 323.71497774124146,
+      "val_nll_time_s": 18.97896099090576,
+      "lr": 0.0001
+    }
+  ]
+}

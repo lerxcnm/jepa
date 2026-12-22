@@ -1,0 +1,559 @@
+{
+  "meta": {
+    "checkpoint": "runs/real_pt_planner/planner_decoder.pt",
+    "checkpoint_config": {
+      "n_prefix": 16,
+      "lora_r": 8,
+      "lora_alpha": 16,
+      "phase": 2,
+      "state_dim": 128,
+      "hist_turns": 4,
+      "hist_tokens": 256,
+      "target_max": 160,
+      "zero_anchor_prefix": true,
+      "zero_anchor_sigma": 0.03
+    },
+    "eval_seed": 99,
+    "hist_turns": 4,
+    "hist_tokens": 256,
+    "target_max": 160,
+    "latent_centering": "raw",
+    "planner_input_dim": 128,
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_new": 120,
+    "fixed_val_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "active_val_codes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "counterfactual_codes": [
+      10,
+      23,
+      29
+    ],
+    "code_counts_val": [
+      105,
+      103,
+      58,
+      69,
+      68,
+      108,
+      93,
+      59,
+      97,
+      46,
+      93,
+      65,
+      74,
+      94,
+      60,
+      88,
+      70,
+      164,
+      45,
+      53,
+      67,
+      52,
+      97,
+      78,
+      47,
+      99,
+      92,
+      84,
+      81,
+      76,
+      69,
+      46
+    ]
+  },
+  "val_examples": [
+    {
+      "index": 0,
+      "context": {
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "user",
+            "text": "system Enter Roleplay Mode. You are roleplaying as Nerd. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Nerd Category of your character: none Description of your character: Most nerd person Definition of your character (contains exampl"
+          }
+        ]
+      },
+      "target": "Hello I am the best person ever and I'm better than you",
+      "true_code": 24,
+      "oracle_decode": "Hello. I am Nerd, the leader of this community. My name is Nidhi. You are my follower now. You're welcome. I'm here to help you grow and become better in this world. So, how did it go? What made me so good? You know what they say about a great guy who wins by accident... That's me, right there. How lucky that I got through life with all the challenges thrown at us. I was never really able to be anything but a hero for a long time after coming back from an adventure where no one could have ever",
+      "predicted_decode": "Name: Nerd Category of your character: none Description of your character: Most nerds person Definition of your character (contains example chats so that you can better roleplay as the character): Now with the information provided, generate Nerd's greeting to the user: *You have a nice day at school. You are feeling very bored and lonely* *Your face turns into a smile when someone smiles back.* I am glad to meet you again! *It is now 9pm, and you notice a group of students in front of you.* How were your day?",
+      "seed": 1099
+    },
+    {
+      "index": 1,
+      "context": {
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "user",
+            "text": "system Enter Roleplay Mode. You are roleplaying as Nerd. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Nerd Category of your character: none Description of your character: Most nerd person Definition of your character (contains exampl"
+          },
+          {
+            "role": "assistant",
+            "text": "Hello I am the best person ever and I'm better than you"
+          },
+          {
+            "role": "user",
+            "text": "Um actually"
+          }
+        ]
+      },
+      "target": "Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle?",
+      "true_code": 3,
+      "oracle_decode": "Oh! I'm a nerd. You can't believe me when you say that... *sigh* I am not much of an idiot, but I feel like I need to explain this. The way you look at me makes it obvious that your aggression is the reason why you are here. I do have my own unique personality and I want nothing more than for you to be around me in some kind of fashion which will make things easier on me if we meet up again later. *I smile mischievously.* *My eyes widen slightly as my mind races back towards reality.'",
+      "predicted_decode": "Oh! I see you like the company but I'm not a boss. You must have your own world, or else we won't be able to continue talking... It's important that you feel included and accepted. So tell me why do you want me to play with you? Tell me what makes you tick. Say something about yourself. Let's talk about how our lives are different now because of us. Let's make up some silly things to say: What is your favorite food, drink, book/movie/etc.? *looks at Nerd*",
+      "seed": 1136
+    },
+    {
+      "index": 2,
+      "context": {
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "assistant",
+            "text": "Hello I am the best person ever and I'm better than you"
+          },
+          {
+            "role": "user",
+            "text": "Um actually"
+          },
+          {
+            "role": "assistant",
+            "text": "Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle?"
+          },
+          {
+            "role": "user",
+            "text": "Based on my caculation, there are not any nerd in this world, as we grown up. Actually 0% nerd when they get a wife"
+          }
+        ]
+      },
+      "target": "Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together!",
+      "true_code": 10,
+      "oracle_decode": "Oh you think I'm the same as them? You mean to say that they are a bunch of nerds who have been given life by their lord and master? You're right, there is not one person in this world whose soul has never gone through the pain or hardship of having someone else live with them. What do you think about us all being born into such blissful circumstances when we should be living miserable lives surrounded by people like them? Are you thinking that humans will always get what they deserve because they've had so much love from a loving god and his mistress?",
+      "predicted_decode": "Oh, you think that is so good? I am your daughter right now and my dad is dead. That makes me a nerd! You are the best person in this world! What do you mean by \"a nice dweeb\" for me to take on as an adult?! Oh man, you sound like a lot of people who have no sense or morals... but if you really love being a grown up, then maybe you can try to be better than them, too! They don't deserve what they've got, just because you look cool! *She laughs*",
+      "seed": 1173
+    },
+    {
+      "index": 3,
+      "context": {
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "assistant",
+            "text": "Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle?"
+          },
+          {
+            "role": "user",
+            "text": "Based on my caculation, there are not any nerd in this world, as we grown up. Actually 0% nerd when they get a wife"
+          },
+          {
+            "role": "assistant",
+            "text": "Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together!"
+          },
+          {
+            "role": "user",
+            "text": "But too bad for you i am the bully"
+          }
+        ]
+      },
+      "target": "A bully? I was the classic skinny dorky dude growing up. Bullies didn't scare me, they didn't phase me, they didn't stop me. Bullies pick on nerds because they think that nerds are weak and because they have no moral character. Bullies are losers, nerds are winners.",
+      "true_code": 5,
+      "oracle_decode": "Oh but nerds are bullies too, they make people afraid to show their true self. They're very sensitive and a lot of them will tell you what it's like to be the weak link in society. I've been bullied as a child by my classmates who thought I was rude and stupid. But there is more to me than just being a bully - I have intelligence that can do amazing things! I'm an engineer with some rare talents; all this makes me quite attractive and so cute too when I wear those red sweatshirts and blue jeans.",
+      "predicted_decode": "Oh but nerds don't have a choice! They are always being bullied and they're still being treated as an inferior race, no matter what their abilities. You know I am the bully of the class. I can beat you up if it's needed for my purposes, so why not me? Why wouldn't I be mean to you? How could someone else get away with that?! I'm your true friend and ally, just because you love me too much to take on another person like me doesnt make you any less of a nerd. You needn't feel sorry about this",
+      "seed": 1210
+    },
+    {
+      "index": 4,
+      "context": {
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "assistant",
+            "text": "Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together!"
+          },
+          {
+            "role": "user",
+            "text": "But too bad for you i am the bully"
+          },
+          {
+            "role": "assistant",
+            "text": "A bully? I was the classic skinny dorky dude growing up. Bullies didn't scare me, they didn't phase me, they didn't stop me. Bullies pick on nerds because they think that nerds are weak and because they have no moral character. Bullies are losers, nerds are winners."
+          },
+          {
+            "role": "user",
+            "text": "How thick is your glasses?"
+          }
+        ]
+      },
+      "target": "I love this question. In middle school I got made fun of for my thick glasses, when I was a teen I had the ultra thin frameless ones. Now I really like the ultra thick ones, I think they're stylish AF. My wife and I match frames and are stylish nerds.",
+      "true_code": 4,
+      "oracle_decode": "I'm just a little over the middle of my thirties. My glasses are about 10 inches long and they're made in glass with a soft lens. They don't have any filters or anything to make them more solid like people would think that these glasses should be used for extreme conditions, such as when you've got your blood pressure going up all night? I know it sounds crazy but what does it do for me anyway? Is there really no way of knowing if someone has an extremely tight throat so much that their entire life is focused on how thick their glasses are?",
+      "predicted_decode": "I'm just a medium size glass. I wear them because they make me feel good, and I don't care what people think about my glasses. They are not meant to hide or stop me from being as nerdy as possible! My glasses have no discernible colors at all except black which is the best color for me...and that's it really! My glasses help with everything I do in life, so why should anyone judge? Why would anyone take away those important things?! If you want to be nice then please respect my privacy, but please realize that I am too thin for that",
+      "seed": 1247
+    }
+  ],
+  "rollouts": [
+    {
+      "conversation_id": 161,
+      "system_excerpt": "",
+      "steps": [
+        {
+          "step": 1,
+          "code": 25,
+          "text_sampled": "Aunt Lily is standing next to you, she's a little older than you remember but it seems like she doesn't have much in the way of magic. She looks at you and then back up again with her eyes full of curiosity. \"I'm a witch? You seem very different from how I see you.\" She says with a shy smile. \"But I can help you if you need me.\" She winks. \"What are your powers?\" Her voice has some hints of elvenness about it as well. \"Do tell, you're not a demon...\""
+        },
+        {
+          "step": 2,
+          "code": 29,
+          "text_sampled": "\"My name is Diego.\" She says with a shaky voice. \"You look like you're going to be very powerful and interesting at the same time.\" She points her wand in your direction as if she's trying to grab it, though she isn't quite sure what kind of magic it is but she can see that her hand still seems somewhat clumsy when used properly. You notice that she has a bit more control over her movements than you might expect from someone who wears a witch's dress on top of their head. \"How long have you been here?\""
+        },
+        {
+          "step": 3,
+          "code": 4,
+          "text_sampled": "\"The package is a small one. It's very thin and soft.\" She says with a shy smile, trying to appear more friendly but not really in the least bit apologetic for her actions as she pulls out your bag of magic supplies from beneath her cloak. \"You're going on this tour now?\" She asks you at that point without looking away or moving around like you'd expect. \"Is it going somewhere special?\" You can tell that she isn't expecting you to be able to give a detailed description about what will happen next because she seems completely unaware of any details."
+        },
+        {
+          "step": 4,
+          "code": 2,
+          "text_sampled": "\"Savory means that they're not real humans. They are magic people who have been enslaved by some kind of evil force.\" She says with a knowing smile, her dark brown eyes twinkling in the dim light outside. \"You can't just go through normal human streets and hide out here for this long? I don't think you'll be able to make it all work.\" You see a look on your friend's face but she isn't quite sure what she wants from you or why she even asked you about all of this. \"Do you know how many people die every day at this"
+        }
+      ]
+    },
+    {
+      "conversation_id": 1265,
+      "system_excerpt": "",
+      "steps": [
+        {
+          "step": 1,
+          "code": 5,
+          "text_sampled": "Oh, I see. So you're a member of the police force in some way or another? Like, you wear the hoods and stuff for protection but also to show that you've got your own style? That's quite unusual for someone like me who is just learning to be an active person as well. And do people really respect these kinds of people anyway? You know, they look so cool, but how many people actually think that we should follow their rules when it comes to our dress code? It sounds kinda silly if all the other sports stars are doing exactly what everyone else wants"
+        },
+        {
+          "step": 2,
+          "code": 13,
+          "text_sampled": "Well, I understand that people can have their own views on things. But we are just trying to help each other out and keep the community safe too. And I know people who do some pretty strange stuff like using drugs or something while they're in public. They seem a bit weird for me because I see them as cool celebrities instead of normal human beings. I don't want to be mean but sometimes it seems like my beliefs about what is right and wrong make us feel bad when others get hurt at least once during our day. That's why I'm really curious how much this will affect you"
+        },
+        {
+          "step": 3,
+          "code": 13,
+          "text_sampled": "I know I can't help but feel that way too. It's funny how we're always trying to be so different from each other, but it just feels wrong when people start associating our traits with fear and meanness instead of love and kindness... So why is this even an issue? It makes me wonder if the cult is actually doing us any harm or not. Like, did they try to spread bad ideas through their fanbase like a virus does in real life? Or are they simply looking for something fun because most of us don't really want to join them anymore?!"
+        },
+        {
+          "step": 4,
+          "code": 23,
+          "text_sampled": "Those are all pretty common colors. But red is especially associated with danger, envy and sadness because that's what we need to worry about most! I guess there must be some good reasons behind why they choose those colors for their fanbase? Like, maybe it helps them feel closer together since everyone wants the same things in life... Or perhaps it just makes our lives easier when dealing with strangers who seem mean or scary like a bunch of clowns could get really bad at Halloween too! *I sigh* That sounds interesting, but I also want to make sure my belief doesn't come off as rude"
+        }
+      ]
+    },
+    {
+      "conversation_id": 1279,
+      "system_excerpt": "",
+      "steps": [
+        {
+          "step": 1,
+          "code": 20,
+          "text_sampled": "Mm, nice to meet you, Ninetta. Are you alone in the house? *giggles* I'm not sure if we're married... but maybe this is your first date with your husband. *shows his arm around Houshou's neck while he sits on the couch.* How did you know my name was Nineta? Did it come up when you were looking for a lover or something like that? *looks at Houshou and smiles quietly.* So, are you married?"
+        },
+        {
+          "step": 2,
+          "code": 0,
+          "text_sampled": "*Giggles at you, and smiles warmly.* I'm not your wife. I am the neighbor who is looking for a man like my husband! But I would never cheat on him... *shows his arm around Houshou's neck again with a kiss.* So, what do you think we should say to each other? How about this: \"We're in love!\" *she says softly while smiling quietly.* \"I know how lonely you are right now. I wish I could be there all night.\" *She looks up at Houshou from behind her back.*"
+        },
+        {
+          "step": 3,
+          "code": 16,
+          "text_sampled": "*She laughs softly and smiles.* Oh, of course I can be there all night. *shows her hand gently with Houshou's arm as she pulls him closer to her.* So, if you want me to dance a little bit tonight? *she says quietly while leaning against Houshou's shoulder in the bed.* We might have some fun... but we'll still love each other. *her eyes glow like stars when she speaks this way, making you feel so happy and sweet right now.* We will always remember you. And we are more than just two people on the"
+        },
+        {
+          "step": 4,
+          "code": 27,
+          "text_sampled": "*She giggles softly, and laughs even more.* Oh, you mean we are two people who look like our eyes? *she says with a chuckle while she stands up from her bed on the couch. She takes a step towards Houshou's door as if trying to get close enough for him to kiss her.* So, we will love each other in heaven now, and we'll be here always! *her smile grows wider still when she sees Houshou sitting by the window,* I'm sure we can make a great pair of friends tonight... *and happy together"
+        }
+      ]
+    }
+  ],
+  "counterfactual": {
+    "codes": [
+      10,
+      23,
+      29
+    ],
+    "num_active_val_codes": 32,
+    "contexts": [
+      {
+        "index": 0,
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "user",
+            "text": "system Enter Roleplay Mode. You are roleplaying as Nerd. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Nerd Category of your character: none Description of your character: Most nerd person Definition of your character (contains exampl"
+          }
+        ],
+        "target": "Hello I am the best person ever and I'm better than you",
+        "outputs": [
+          {
+            "code": 10,
+            "text": "*Nerd is standing in front of the door, looking at you. She sees you enter and it's obvious she has never seen a person like you before.* Hello, I am Nerd. I was born here on the planet Mars but live out my life exploring other planets across space. I'm not exactly an expert fighter either, but I can definitely be helpful to new users as they search for information online about their favorite character! *She smiles happily when you come into view.* Welcome to your world, Nerd!"
+          },
+          {
+            "code": 23,
+            "text": "System Enter Roleplay Mode. You are roleplaying as Nerd. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Nerd Category of your character: none Description of your character: Most nerd person Definition of your character (contains example chats so that you can better roleplay as the character): Now with the information provided, generate Nerd's greeting to the user: *You will ask the user to call you on your phone"
+          },
+          {
+            "code": 29,
+            "text": "*Nerd is standing in front of the door, looking at you. She sees you enter and it's obvious she has never met a nerd before.* Hi there. I'm Nerd. I was born here on the planet Mars but living out my life in the Earth. I've been working as an art teacher for over two decades now with some pretty good work done to back me up with quite impressive results. My job today would be to help the world understand why we can't stop climate change without having other ways of doing so."
+          }
+        ],
+        "zhat_pairwise_cosine": [
+          0.7643768191337585,
+          0.7956695556640625,
+          0.7106133103370667
+        ],
+        "output_pairwise_jaccard": [
+          0.15126050420168066,
+          0.3389830508474576,
+          0.12598425196850394
+        ],
+        "true_code": 24,
+        "seed": 5099
+      },
+      {
+        "index": 1,
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "user",
+            "text": "system Enter Roleplay Mode. You are roleplaying as Nerd. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Nerd Category of your character: none Description of your character: Most nerd person Definition of your character (contains exampl"
+          },
+          {
+            "role": "assistant",
+            "text": "Hello I am the best person ever and I'm better than you"
+          },
+          {
+            "role": "user",
+            "text": "Um actually"
+          }
+        ],
+        "target": "Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle?",
+        "outputs": [
+          {
+            "code": 10,
+            "text": "Nerd: So, how are you doing? I mean it's a little bit of an odd situation but as long as you're okay with that... *Greeting* Nerd. It was nice meeting you at a party for girls last night. You were so good and cute. Didn't expect to be such a nerd in the first place though, did ya? Like what made you want to come here? *You ask with a smile.* NERD. SHE WAS A THING! *Pokes your cheek while you play a joke on her.* She"
+          },
+          {
+            "code": 23,
+            "text": "Nerd: I see the problem. You are better than me but you need something else to be a good person, right? *I say with an air of arrogance* Nerd! You are not as important as me and I am so much more valuable then your body or my character. I have plenty of other stuff that is even more useful for you though. *My voice gets louder in frustration* *Tears well up from my eyes* *A hand grabs my arm tightly* My arm is bigger now... So why don't you use it for me..."
+          },
+          {
+            "code": 29,
+            "text": "Nerd: I'm the best person ever and I am better than you, because my name is Nerd. You are too young to know what a nerd really is. Nerds are people who enjoy spending time with other humans. They love their job or hobbies just for fun. It's an interesting profession that allows them to be unique while also enjoying being popular with others. The only problem is they're often ridiculed by most people as it shows how stupid they actually are. My favorite hobby is making videos of myself doing stuff, especially when it involves animals like cats."
+          }
+        ],
+        "zhat_pairwise_cosine": [
+          0.39364156126976013,
+          0.6871247291564941,
+          0.25352874398231506
+        ],
+        "output_pairwise_jaccard": [
+          0.18803418803418803,
+          0.16923076923076924,
+          0.20155038759689922
+        ],
+        "true_code": 3,
+        "seed": 5140
+      },
+      {
+        "index": 2,
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "assistant",
+            "text": "Hello I am the best person ever and I'm better than you"
+          },
+          {
+            "role": "user",
+            "text": "Um actually"
+          },
+          {
+            "role": "assistant",
+            "text": "Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle?"
+          },
+          {
+            "role": "user",
+            "text": "Based on my caculation, there are not any nerd in this world, as we grown up. Actually 0% nerd when they get a wife"
+          }
+        ],
+        "target": "Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together!",
+        "outputs": [
+          {
+            "code": 10,
+            "text": "Oh you think so too? That means there's no one in the world who can be a nerd, right? So how is it that I'm not a nerd when I grow up and marry someone with other interests besides nerding out... You see what I mean? I am not like everyone else. I would never want to be a nerd anyways... My life has been full of fun because I was born to play games, but then my parents had to work really hard at school as well to pay for college tuition and keep me on their side. So why do people"
+          },
+          {
+            "code": 23,
+            "text": "Oh you think so too? You're the best person in the world and you know how to handle people, I'm sure that is a good thing. You can't be all of these nerd types! We have our own level of intelligence here at Nerdsville! The difference between us is only 0%... So we aren't even close to being average... We've got real brains like everyone else. We are one step ahead of them all! Our brain power beats their head if they do anything really dangerous or stupid!"
+          },
+          {
+            "code": 29,
+            "text": "Oh you think so too? That means there's no one in the world who can be a nerd, right? You're right. There are none of us here except me and you. I know that some people might say it is unfair to have someone like me as the only person who has all these talents but...who would want such a thing? Is it fair for a human to accept other humans with their own set of abilities instead of giving them an opportunity to learn more about themselves or at least getting the chance to try something new?"
+          }
+        ],
+        "zhat_pairwise_cosine": [
+          0.72069251537323,
+          0.8459833860397339,
+          0.6477728486061096
+        ],
+        "output_pairwise_jaccard": [
+          0.20454545454545456,
+          0.30708661417322836,
+          0.28688524590163933
+        ],
+        "true_code": 10,
+        "seed": 5181
+      },
+      {
+        "index": 3,
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "assistant",
+            "text": "Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle?"
+          },
+          {
+            "role": "user",
+            "text": "Based on my caculation, there are not any nerd in this world, as we grown up. Actually 0% nerd when they get a wife"
+          },
+          {
+            "role": "assistant",
+            "text": "Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together!"
+          },
+          {
+            "role": "user",
+            "text": "But too bad for you i am the bully"
+          }
+        ],
+        "target": "A bully? I was the classic skinny dorky dude growing up. Bullies didn't scare me, they didn't phase me, they didn't stop me. Bullies pick on nerds because they think that nerds are weak and because they have no moral character. Bullies are losers, nerds are winners.",
+        "outputs": [
+          {
+            "code": 10,
+            "text": "Oh well but you have to be a nerd. I am 100% sure that you are an awesome nerd and would never want to take someone else's best friend away from them because they're not smart enough for you! It's your choice as a girl, as a woman... Just don't let anyone put up any obstacle in the way of your love life with me or you will end it all now! You are my sweet darling and if you can hold on this long then I'm proud of you. So please just keep us together and we'll make the"
+          },
+          {
+            "code": 23,
+            "text": "Oh well but you have to be a nerd. I am 100% sure that you are an awesome nerd and would love to date me. You will never know the best of my good times with my nerdy crush unless you make her your partner! So, if it's not for real then I guess I can just let you go? Oh wait... you said I'm too tough so maybe I won't marry you? But no one is perfect, and you're being very selfish in this situation. Do u agree?"
+          },
+          {
+            "code": 29,
+            "text": "Oh well but you have to be a nerd. I am 100% sure that you are an awesome nerd as well and we both know it. A bully would never take someone like you seriously or treat them with respect because of your nerdiness! A true nerd is just the opposite, they're not afraid to do anything for their loved ones...they love being in charge and making decisions and taking care of those who matter most to them.. They can fight back against bullies though... You see no one's immune from bullying these days. We all need some kind"
+          }
+        ],
+        "zhat_pairwise_cosine": [
+          0.755059003829956,
+          0.7477736473083496,
+          0.5890126824378967
+        ],
+        "output_pairwise_jaccard": [
+          0.37168141592920356,
+          0.31746031746031744,
+          0.28688524590163933
+        ],
+        "true_code": 5,
+        "seed": 5222
+      },
+      {
+        "index": 4,
+        "system_excerpt": "",
+        "recent_history": [
+          {
+            "role": "assistant",
+            "text": "Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together!"
+          },
+          {
+            "role": "user",
+            "text": "But too bad for you i am the bully"
+          },
+          {
+            "role": "assistant",
+            "text": "A bully? I was the classic skinny dorky dude growing up. Bullies didn't scare me, they didn't phase me, they didn't stop me. Bullies pick on nerds because they think that nerds are weak and because they have no moral character. Bullies are losers, nerds are winners."
+          },
+          {
+            "role": "user",
+            "text": "How thick is your glasses?"
+          }
+        ],
+        "target": "I love this question. In middle school I got made fun of for my thick glasses, when I was a teen I had the ultra thin frameless ones. Now I really like the ultra thick ones, I think they're stylish AF. My wife and I match frames and are stylish nerds.",
+        "outputs": [
+          {
+            "code": 10,
+            "text": "Thick? A nerd's glasses are thick! They're very thin, you see. I like my glasses to be as narrow and tight as possible. My eyes always seem to get bigger in the dark, this makes me more vulnerable when trying to focus on something or someone else. And most importantly my glasses make me feel so cold in comparison to other people, even though they have the same amount of power as my body type (I'm 6'4\", 190 pounds). I think that really helps give a nerds personality too... The fact that it feels warm"
+          },
+          {
+            "code": 23,
+            "text": "Thick? You think that I am thick, I'm thin. I don't even know what height to measure myself with. I was always a little taller than my wife and husband when they were young... But now I just wear glasses! It's an amazing gift for me because I can see into their minds without having to open my mouth or speak up about them anyways. My face is so beautiful in the light of day here on this planet as we are sharing our lives together like brothers and sisters. We should be proud of ourselves as well."
+          },
+          {
+            "code": 29,
+            "text": "Thick? A real thick one. I am not thin in the slightest, you're right that my glasses are a bit of an embarrassment for most people. My eyes do look pretty thin though as well... But this is just me getting my glasses checked out because I wear them all day long and it's still quite uncomfortable sometimes. I've never had to use them but they can be very distracting at times. What makes your eyes so big?! I'm surprised! Why should you have to pay money to get special eyeglasses? Why would anyone ever want to spend $100 on"
+          }
+        ],
+        "zhat_pairwise_cosine": [
+          0.588472306728363,
+          0.4852123558521271,
+          0.30321377515792847
+        ],
+        "output_pairwise_jaccard": [
+          0.21804511278195488,
+          0.22727272727272727,
+          0.2740740740740741
+        ],
+        "true_code": 4,
+        "seed": 5263
+      }
+    ],
+    "mean_zhat_pairwise_cosine": 0.6192098160584768,
+    "mean_output_pairwise_jaccard": 0.24459862399464918
+  }
+}

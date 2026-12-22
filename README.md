@@ -592,3 +592,47 @@ What changed relative to the prior pretrained-mouth run: in-domain predicted-vs-
 **Qualitative.** SmolLM2 is fluent, but output is still only loosely related to context. Sample Oracle outputs mention `bully`/`bullying` and `glasses` in some examples, but `predicted` outputs often drift to unrelated characters or stories; the three sampled rollouts are coherent English but not faithful to the held-out conversation. Full 5 examples and 3 rollouts are in `runs/real_pt_p3a/real_pretrained_eval.json`.
 
 **Decision.** Frozen-SmolLM2 + 16-token prefix alignment did not open a large enough Oracle-vs-Zero gap to justify Phase 3b under the given rule (0.388 vs ≥0.4–0.5; unreliable topic recovery). Consistent with the stopping instruction, the next limitation to investigate is the **128-D InfoNCE bottleneck / prefix capacity / data scale**, not further unfreezing SmolLM2.
+
+## JEPA-as-Planner Stage 3: history-conditioned SmolLM2 + zero-anchored 16-token prefix
+
+Branch: `exp/jepa-planner-smollm`. Stage 1 (`all-MiniLM-L6-v2` + InfoNCE head) and Stage 2 (`K=32` VQ-IDM + 3.22M causal history predictor + policy) are **frozen and reused** from `runs/real_pt_d128/`; nothing in Stage 1/2 was retrained. New code/config: `src/tiny_jepa/real_planner_common.py`, `real_planner_train.py`, `real_planner_eval.py`, `real_planner_qual.py`, `tests/test_real_planner.py`, `configs/jepa_planner_smollm.json`. Evaluation/qualitative summaries are committed under `reports/`.
+
+### Architecture
+
+- **Raw recent history:** last 4 dialogue turns (optional system excerpt capped at 48 SmolLM tokens), token-budgeted to 256 SmolLM tokens and prepended directly to the target. Full SmolLM2-135M base is bf16 and **frozen** (134.5M params).
+- **JEPA prefix:** 16 soft prefix tokens projected from the frozen Stage 2 predicted latent `z_hat` (`128 → 512 → 16×576`, 4,793,856 params, fp32). Sequence layout: `[raw history tokens] [16 soft prefix tokens] [target tokens]`, with labels/loss on target tokens only.
+- **Zero-anchored prefix output:** `P(z) = MLP(z) − exp(−‖z‖²/0.03²)·MLP(0)`. All observed latents have norm ≥0.315 (minimum val predicted; gate ≈1e-48 there and smaller elsewhere), so the trained raw projector behavior is numerically unchanged; for `z = 0` it maps to exact zero soft-prefix embeddings. This removes a confound where the projector bias (`MLP(0)`) acted as a generic helpful prefix on OOD (zero latent originally scored better NLL than predicted even though it carried no target signal).
+- **Phase 1 (frozen LM, zero noise):** 3 epochs, only the prefix MLP trained on clean Oracle latents, AdamW lr 1e-3, effective batch 16, best val NLL checkpoint. Train CE 2.6355→2.5151, val NLL **2.6191 → 2.5880 → 2.5790** (best epoch 3, ppl 13.18).
+- **Phase 2 (LoRA + calibrated noise):** attach fp32 LoRA `r=8, alpha=16` to `q/k/v/o/gate/up/down` (2,442,240 params) and fine-tune projector+LoRA for **1 epoch** with Stage 2 calibrated Gaussian noise `std=0.0713`, lr 5e-4, effective batch 16. Train CE 2.4529 → **val NLL 2.5326 / ppl 12.59** (best/only epoch 1). Total stack ≈ **168.47M params** (<200M). Code: `runs/real_pt_planner/` (frozen artifacts symlinked).
+
+An exploratory 2-epoch Phase 2 run reached val NLL 2.4909 but slightly reduced the OOD predicted-vs-shuffled semantic margin; the final checkpoint is the planned 1-epoch Phase 2 checkpoint. History-centred residual and dual raw+residual prefix inputs were also explored; they either changed the control meaning or reintroduced the OOD zero inversion, so they were rejected in favour of the raw latent + zero-anchored output above.
+
+### Evaluation: NPCv2 val + LimaRP OOD
+
+Decoded and target Stage 1 embeddings are mean-centred by the split target mean before L2-normalizing and cosine (deterministic 300-example subset, greedy max 96 tokens, seed 99). Predicted latent is derived from the frozen Stage 2 IDM-inferred true-target code and frozen predictor; all modes share identical raw history.
+
+| Metric | NPCv2 val | LimaRP OOD |
+|---|---:|---:|
+| Stage 1 rank fraction / view retrieval | 0.570 / 0.973 | 0.355 / 0.980 |
+| Stage 2 R² vs no-change / shuffled-history ratio | 0.505 / 1.69× | 0.151 / 2.83× |
+| Stage 2 active codes / perplexity | 32 / 30.57 | 27 / 10.48 |
+| **NLL Oracle / Predicted / Shuffled / Zero** | **2.5326 / 2.5874 / 2.6273 / 2.7221** | **3.0861 / 3.1121 / 3.1143 / 3.1353** |
+| **Perplexity Oracle / Predicted / Shuffled / Zero** | **12.59 / 13.29 / 13.84 / 15.21** | **21.89 / 22.47 / 22.52 / 23.00** |
+| **Centred semantic Oracle / Predicted / Shuffled / Zero** | **0.3379 / 0.2979 / 0.2563 / 0.2394** | **0.6535 / 0.6555 / 0.6414 / 0.5678** |
+| Gates passed | 9 / 12 | 8 / 12 |
+
+Required control ordering passes on both splits: **Predicted beats Shuffled and Zero on NLL and centred semantic cosine** (val predicted−zero NLL 0.135, predicted−shuffled 0.040; OOD predicted−zero 0.023, predicted−shuffled 0.002; semantic gaps positive both splits). Legacy gates still failing are Stage 1 OOD rank (0.355), Stage 2 val shuffled-history ratio (1.69× < 2×), Stage 2 OOD codebook perplexity (10.48 < 16), and the stricter 0.1 semantic / 0.5 nat control-margin gates inherited from the prior protocol.
+
+### Qualitative checks
+
+Full outputs and seeds are in `reports/jepa_planner_smollm_qualitative.json`; the run also printed the counterfactual grid side by side.
+
+- **5 fixed safe val contexts** (`npc_val_views` indices 0–4; the nerd/bully/glasses chain) with Oracle vs Predicted prefix, temp 0.8 / top-p 0.9 / repetition penalty 1.15 / max 120 tokens. Oracle outputs recover prompt topics more consistently (`nerd`, `bully`, `glasses`), while predicted outputs often preserve topics but drift toward generic roleplay or system-prompt echo. Full texts in the report JSON.
+- **3 autonomous 4-turn re-encoded rollouts** (same sampling settings; frozen policy chooses `k`): conv 161 codes `25,29,4,2`; conv 1265 codes `5,13,13,23`; conv 1279 codes `20,0,16,27` — fluent but still only loosely grounded in the held-out scenarios.
+- **Counterfactual move-steering (key check):** same 5 contexts, exact same raw history/history latents, swapping only the VQ code across 3 active codes **10, 23, 29** (selected from the 16 most frequent val codes as maximally separated in codebook space; paired sampling seed per context). Mean pairwise output token Jaccard = **0.245** (mean pairwise `z_hat` cosine 0.619), and all three outputs per context share the prompt's surface anchor while diverging in move/tone. Example (context 5, prompt “How thick is your glasses?”):
+
+| k=10 (count 93) | k=23 (count 78) | k=29 (count 76) |
+|---|---|---|
+| Thick? A nerd's glasses are thick! They're very thin, you see. I like my glasses to be as narrow and tight as possible... | Thick? You think that I am thick, I'm thin. I don't even know what height to measure myself with. I was always a little taller than my wife and husband when they were young... | Thick? A real thick one. I am not thin in the slightest, you're right that my glasses are a bit of an embarrassment for most people. My eyes do look pretty thin though as well... |
+
+All five contexts' full side-by-side outputs (e.g. context 1 where k=23 echoes the system/roleplay template while k=10/29 adopt in-character Nerd openings; context 2–4 where the shared opening “Nerd:” / “Oh you think so too?” / “Oh well but you have to be a nerd.” diverges into different intents) are in `reports/jepa_planner_smollm_qualitative.json` and `runs/real_pt_planner/planner_qualitative.log`.
