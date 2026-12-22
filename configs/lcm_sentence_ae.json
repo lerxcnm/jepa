@@ -1,0 +1,92 @@
+{
+  "experiment": "lcm_sentence_ae",
+  "branch": "exp/lcm-sentence-ae",
+  "base": "main @ 4dd54fb (tag baseline-real-pt-d128)",
+  "sonar_check": {
+    "package": "sonar-space 0.5.0",
+    "result": "not used",
+    "reason": "requires fairseq2>=0.5.2; fairseq2 has no wheel matching this environment (torch 2.16.0+cu132), and a dry-run resolution would downgrade torch to 2.9.1 and transformers to 4.57.6, so the allowed fallback autoencoder was used"
+  },
+  "data": {
+    "sources": ["data/raw/npcv2/RolePlay-NPC.jsonl", "data/raw/limarp/extracted/lima-erp/data"],
+    "sentence_beat_words": [5, 25],
+    "npcv2_train_conversations": 690,
+    "npcv2_val_conversations": 291,
+    "limarp_ood_conversations": 301,
+    "ae_train_sentences": 80000,
+    "train_target_beats": 30000,
+    "val_target_beats": 2500,
+    "ood_target_beats": 3000,
+    "history_beats": 8,
+    "limarp_placeholders_mapped_to_names": true,
+    "fields_kept": ["conversation_id", "turn_index", "beat_index", "role", "history", "system_excerpt"]
+  },
+  "stage1_autoencoder": {
+    "architecture": "T5-small encoder -> 4 learned slot queries cross-attending encoder states -> 4x128 latent slots (512-d) -> linear 4x512 memory -> T5-small decoder",
+    "params": 60771328,
+    "latent_shape": "4 x 128 (flattened 512)",
+    "training_objective": "strict token reconstruction cross-entropy (no InfoNCE)",
+    "training_data": "80,000 unique NPCv2 train sentence beats",
+    "training_stages": [
+      {"epochs": 4, "lr": 0.0005, "encoder_lr": 0.00005, "batch": 64},
+      {"epochs": 4, "init": "runs/lcm_sentence_ae/ae_best.pt", "lr": 0.0003, "encoder_lr": 0.00003, "batch": 64},
+      {"epochs": 2, "init": "runs/lcm_sentence_ae_ft/ae_best.pt", "lr": 0.0002, "encoder_lr": 0.00002, "batch": 64}
+    ],
+    "max_sentence_tokens": 48,
+    "best_val_ce": 0.3678,
+    "gate1": {
+      "decoding": "beam=4, max_new_tokens=40",
+      "val": {"n": 2500, "bleu": 0.7176, "bleu4": 0.6000, "rouge_l_f1": 0.9029, "semantic_cosine_mean": 0.9410, "exact_match": 0.4888, "content_word_recall": 0.9064, "proper_noun_recall": 0.5866, "keyword_probe_recalls": {"nerd": 1.0, "glasses": 0.8846, "bully": 1.0}},
+      "ood": {"n": 3000, "bleu": 0.6323, "bleu4": 0.4926, "rouge_l_f1": 0.8666, "semantic_cosine_mean": 0.9283, "exact_match": 0.3107, "content_word_recall": 0.8858, "proper_noun_recall": 0.5824, "keyword_probe_recalls": {"nerd": 1.0, "glasses": 0.9412, "bully": 0.0}},
+      "pass": true,
+      "note": "exact numbers are from the committed reports/lcm_sentence_ae_gate1_eval.json"
+    }
+  },
+  "stage1_latent_preprocessing_for_stage2": {
+    "standardized": true,
+    "stats_source": "train target latent mean/std only",
+    "inverse_transform_applied_before_decoding": "z_raw = z_stage2 * scale + mean",
+    "zero_latent_control": "raw zero latent in Stage 1 latent space"
+  },
+  "stage2": {
+    "reused_trainer": "src/tiny_jepa/real_train.py (stage 2 and policy) on the sentence-latent caches",
+    "vq_codes": 32,
+    "history": 8,
+    "state_dim": 512,
+    "predictor_dim": 256,
+    "predictor_params": 3416576,
+    "idm_params": 460800,
+    "idm_predictor_epochs": 40,
+    "predictor_best_epoch": 11,
+    "predictor_best_val_l1": 0.3793,
+    "policy_params": 465952,
+    "policy_epochs": 60,
+    "policy_best_epoch": 3,
+    "policy_best_val_ce": 3.3096,
+    "dropout": 0.1,
+    "seed": 2029,
+    "private_run_dir": "runs/lcm_sentence_ae"
+  },
+  "evaluation": {
+    "modes": ["oracle", "predicted", "shuffled", "zero"],
+    "predicted_latent": "Stage 2 causal predictor(history latents, E[k]) where k = frozen VQ-IDM code inferred from true target latent",
+    "shuffled_latent": "target latents permuted across examples with same history",
+    "zero_latent": "raw zero Stage 1 latent",
+    "decoding": "frozen Stage 1 T5-small decoder, greedy (num_beams=1), max_new_tokens=40, batch 32",
+    "metrics": ["corpus BLEU", "mean ROUGE-L F1", "MiniLM semantic cosine", "exact match"],
+    "results": {
+      "val": {"oracle": {"bleu": 0.6858, "rouge_l_f1": 0.8887, "semantic_cosine_mean": 0.9329, "exact_match": 0.4692}, "predicted": {"bleu": 0.0034, "rouge_l_f1": 0.1174, "semantic_cosine_mean": 0.2531}, "shuffled": {"bleu": 0.0, "rouge_l_f1": 0.0525, "semantic_cosine_mean": 0.1249}, "zero": {"bleu": 0.0, "rouge_l_f1": 0.0840, "semantic_cosine_mean": 0.1712}},
+      "ood": {"oracle": {"bleu": 0.5873, "rouge_l_f1": 0.8459, "semantic_cosine_mean": 0.9185, "exact_match": 0.2950}, "predicted": {"bleu": 0.0031, "rouge_l_f1": 0.1186, "semantic_cosine_mean": 0.2637}, "shuffled": {"bleu": 0.0020, "rouge_l_f1": 0.0684, "semantic_cosine_mean": 0.1851}, "zero": {"bleu": 0.0, "rouge_l_f1": 0.0752, "semantic_cosine_mean": 0.1409}},
+      "predicted_beats_shuffled_and_zero": {"val": true, "ood": true},
+      "qualitative": "5 diverse side-by-side val examples + 3 autonomous 4-beat rollouts (policy chooses k each beat; T5 beam=4 decode) saved in reports/lcm_sentence_ae_eval.json"
+    }
+  },
+  "artifacts": {
+    "run_dir": "runs/lcm_sentence_ae",
+    "gate1": "reports/lcm_sentence_ae_gate1_eval.json",
+    "eval": "reports/lcm_sentence_ae_eval.json",
+    "stage2_metrics": "reports/lcm_sentence_ae_stage2_metrics.json",
+    "policy_metrics": "reports/lcm_sentence_ae_policy_metrics.json",
+    "data_stats": "reports/lcm_sentence_ae_data_stats.json"
+  }
+}

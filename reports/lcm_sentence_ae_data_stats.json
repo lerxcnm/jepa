@@ -1,0 +1,31 @@
+{
+  "npcv2_lines": 30252,
+  "npcv2_train_convs": 690,
+  "npcv2_val_convs": 291,
+  "npcv2_train_beats": 80000,
+  "npcv2_train_targets": 30000,
+  "npcv2_val_targets": 2500,
+  "ae_train_sentences": 80000,
+  "limarp_files": 2003,
+  "limarp_convs": 301,
+  "limarp_targets": 3000,
+  "word_len_hist": {},
+  "ae_train_word_len": {
+    "n": 80000,
+    "mean": 11.972825,
+    "min": 5,
+    "max": 25
+  },
+  "val_word_len": {
+    "n": 2500,
+    "mean": 12.2908,
+    "min": 5,
+    "max": 25
+  },
+  "ood_word_len": {
+    "n": 3000,
+    "mean": 14.735333333333333,
+    "min": 5,
+    "max": 25
+  }
+}

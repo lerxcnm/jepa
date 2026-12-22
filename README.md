@@ -592,3 +592,81 @@ What changed relative to the prior pretrained-mouth run: in-domain predicted-vs-
 **Qualitative.** SmolLM2 is fluent, but output is still only loosely related to context. Sample Oracle outputs mention `bully`/`bullying` and `glasses` in some examples, but `predicted` outputs often drift to unrelated characters or stories; the three sampled rollouts are coherent English but not faithful to the held-out conversation. Full 5 examples and 3 rollouts are in `runs/real_pt_p3a/real_pretrained_eval.json`.
 
 **Decision.** Frozen-SmolLM2 + 16-token prefix alignment did not open a large enough Oracle-vs-Zero gap to justify Phase 3b under the given rule (0.388 vs ≥0.4–0.5; unreliable topic recovery). Consistent with the stopping instruction, the next limitation to investigate is the **128-D InfoNCE bottleneck / prefix capacity / data scale**, not further unfreezing SmolLM2.
+
+## LCM-style sentence beats + reconstructive autoencoder (`exp/lcm-sentence-ae`)
+
+Branch: `exp/lcm-sentence-ae` from `main` (`4dd54fb`, tag `baseline-real-pt-d128`). New code: `src/tiny_jepa/lcm_data.py`, `lcm_ae.py`, `lcm_train_ae.py`, `lcm_eval_ae.py`, `lcm_metrics.py`, `lcm_prepare_latents.py`, `lcm_eval.py`, `tests/test_lcm_sentence.py`; config `configs/lcm_sentence_ae.json`; committed summaries under `reports/lcm_sentence_ae_*`.
+
+### SONAR check and fallback
+
+`sonar-space==0.5.0` requires `fairseq2>=0.5.2`. There is no `fairseq2` wheel for this environment (`torch 2.16.0+cu132`), and a dry-run resolution would downgrade the existing stack (`torch 2.16→2.9.1`, `transformers 5.27→4.57.6`, etc.). Per the fallback instruction we built a compact reconstructive sentence autoencoder instead.
+
+### Data: single-sentence beats
+
+- Split turns into sentence beats of **5–25 words**; preserved `conversation_id`, `turn_index`, `beat_index`, `role`, and sequential 8-beat histories.
+- NPCv2 conversation split 90/10 (seed 2029): 690 train conversations / 291 val conversations, 80k train sentences, 30k train target beats (assistant beats with ≥1 preceding beat), 2,500 val target beats; 3,000 LimaRP OOD target beats over 301 conversations. LimaRP `<FIRST>`/`<SECOND>` placeholders are mapped to the conversation's actual character names before splitting.
+
+### Stage 1: reconstructive sentence autoencoder (No InfoNCE)
+
+- **Architecture:** T5-small encoder (lightly tuned) → 4 learned cross-attention slot queries → **4×128 latent bottleneck** (512-d) → linear memory projection → T5-small decoder. 60.77M params. Objective: strict token reconstruction cross-entropy on single sentences.
+- **Training:** 4 epochs (lr 5e-4, encoder lr 5e-5) → 4 continuation epochs (3e-4 / 3e-5) → 2 final epochs (2e-4 / 2e-5), batch 64, max 48 T5 tokens; best val CE 0.3678.
+
+**Hard Gate 1 (Oracle reconstruction, beam=4, max 40 tokens): PASS.**
+
+| Gate 1 metric | NPCv2 val (n=2500) | LimaRP OOD (n=3000) |
+|---|---:|---:|
+| Corpus BLEU / BLEU-4 | **0.7176 / 0.6000** | **0.6323 / 0.4926** |
+| ROUGE-L F1 | **0.9029** | **0.8666** |
+| MiniLM semantic cosine | **0.9410** | **0.9283** |
+| Exact match | 0.4888 | 0.3107 |
+| Content-word recall | 0.9064 | 0.8858 |
+| Proper-noun recall | 0.5866 | 0.5824 |
+| Keyword probes (nerd / glasses / bully) | **1.00 / 0.885 / 1.00** | **1.00 / 0.941 / 0.00** (1 OOD probe missed) |
+
+Ten representative held-out `(Original → Oracle Reconstruction)` pairs (all 10 stored in `reports/lcm_sentence_ae_gate1_eval.json`; full log `runs/lcm_sentence_ae/gate1_eval.log`):
+
+```text
+[val] I grab your shirt again.* Listen, nerd!
+   -> I grab your shirt again.* Listen, nerd!
+[val] Tanya Blake, one of the most popular girls in school, and number #1 bully.
+   -> Tanya Tanya, one of the most popular girls in school, and number #1 bully.
+[val] Laurien: *Her eyes narrow dangerously at his words, lips curling into a sneer.* An understanding?
+   -> Laurie: *Her eyes narrow narrow dangerously at his words, lips curling into a sneer.* An understanding?
+[val] *A harsh, mirthless laugh escapes her.* You truly are more foolish than I gave you credit for, human.
+   -> *A harsh, mirthless escape escapes her.* You truly are more than foolish you are more than worthy of credit, I gave for you.
+[val] (She is a beautiful 21 year old girl with shoulder length black hair, purple eyes and very beautiful hourglass figure.
+   -> (She is a beautiful 21 year old girl with full shoulder length hair, black hair, purple eyes and very beautiful picture gallery.*
+[ood] She raised her hands up then and wrapped both around the piece of glass he held.
+   -> She raised her hands up and then wrapped them back and then wrapped around the piece of glass he held.
+[ood] She tossed her towel over her shoulder and walked up to the shower, looking up for a face first and seeing Zena.
+   -> She tossed her towel over her shoulder and walked up to the shower, looking up for a face, looking up for a face and seeing Zena.
+[ood] Violet grew up in an all girls house.
+   -> Violet grew up in an all girls house.
+[ood] Because they were all women, they were all extremely comfortable with themselves and their nudity.
+   -> Because they were all women, they were all very comfortable with themselves and their nudity.
+[ood] That particular day was wild.
+   -> That particular day was wild.
+```
+
+The canonical nouns (`nerd`, `glasses`, `bully`) and character names (`Tanya`, `Zena`, `Violet`) are retained in representative probes; some sentences still show repetition/paraphrase drift, so Stage 2 is best interpreted as sentence-level, not exact-copy, prediction.
+
+### Stage 2: from-scratch VQ-IDM + causal latent predictor + policy
+
+Stage 1 autoencoder is frozen. AE latents are standardized with train-target mean/std for Stage 2 (`state_dim=512`, history=8 sentence beats); inverse transform is applied before decoding. Trained from scratch with the existing `real_train.py` Stage 2/policy code on 30k train target beats with 8-beat histories:
+
+- **K=32 VQ-IDM + causal predictor** (predictor 3,416,576 params, IDM 460,800): 40 epochs, best val L1 **0.3793** (epoch 11); val R² vs no-change **0.532**, cosine **0.329**, 32/32 codes active, code ppl 30.10; OOD R² **0.509**, cosine **0.317**, 32/32 active, code ppl 23.65. Shuffled-history MSE ratio is 1.06× val / 1.02× OOD because the IDM code carries most of the transition signal in this short-beat setup.
+- **Policy** (465,952 params): 60 epochs, best val CE **3.3096** (epoch 3), top-1 0.094 / top-3 0.226 val (0.107 / 0.266 OOD); it overfits after early epochs but is only used to pick `k` in autonomous rollouts.
+
+### End-to-end decoding (frozen Stage 1 decoder, greedy, max 40 tokens)
+
+All modes share identical raw sentence-beat histories. Predicted uses the frozen predictor conditioned on the IDM-inferred code from the true target latent; shuffled permutes target latents across examples; zero is the raw zero Stage 1 latent.
+
+| Metric | NPCv2 val | LimaRP OOD |
+|---|---:|---:|
+| **Oracle** BLEU / ROUGE-L / semantic cosine | 0.686 / 0.889 / **0.933** | 0.587 / 0.846 / **0.919** |
+| **Predicted** BLEU / ROUGE-L / semantic cosine | **0.0034 / 0.117 / 0.253** | **0.0031 / 0.119 / 0.264** |
+| **Shuffled** BLEU / ROUGE-L / semantic cosine | 0.000 / 0.053 / 0.125 | 0.0020 / 0.068 / 0.185 |
+| **Zero** BLEU / ROUGE-L / semantic cosine | 0.000 / 0.084 / 0.171 | 0.000 / 0.075 / 0.141 |
+| Predicted beats Shuffled + Zero on BLEU/ROUGE-L/semantic | **yes** | **yes** (primary BLEU; BLEU-4 is ≤0.0002 noise) |
+
+Non-oracle BLEU is near zero (single-sentence latent prediction is hard), while ROUGE-L and semantic cosine show consistent predicted > shuffled/zero ordering on both val and OOD. Full 5 side-by-side examples and 3 autonomous 4-beat rollouts (policy-sampled `k`, T5 beam=4) are in `reports/lcm_sentence_ae_eval.json`. Example (val idx 1366): target `I grab your shirt again.* Listen, nerd!` → Oracle exact; Predicted `*I look at you I grin.* ...`; Zero is the same generic `*I stand up to the rage, barely helping me out.* Is this way of laughter?` for all contexts. Rollout codes: conv 20638 `[27,18,5,19]`, conv 9913 `[30,24,12,7]`, conv 18714 `[17,29,12,11]`.

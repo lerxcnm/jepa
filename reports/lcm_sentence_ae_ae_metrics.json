@@ -1,0 +1,48 @@
+{
+  "best_epoch": 4,
+  "best_val_ce": 0.646849986165762,
+  "config": {
+    "data_dir": "data/lcm_sentence",
+    "out": "runs/lcm_sentence_ae",
+    "device": "auto",
+    "epochs": 4,
+    "batch_size": 64,
+    "lr": 0.0005,
+    "enc_lr": 5e-05,
+    "max_length": 48,
+    "val_samples": 512,
+    "log_every": 200,
+    "seed": 2029,
+    "max_steps": 0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_ce": 2.178860811710358,
+      "val_ce": 2.417551428079605,
+      "epoch_time_s": 149.07052850723267,
+      "opt_steps": 1250
+    },
+    {
+      "epoch": 2,
+      "train_ce": 0.6231794606208801,
+      "val_ce": 1.3772315979003906,
+      "epoch_time_s": 150.85714101791382,
+      "opt_steps": 2500
+    },
+    {
+      "epoch": 3,
+      "train_ce": 0.4416311887294054,
+      "val_ce": 0.8806857615709305,
+      "epoch_time_s": 150.47238850593567,
+      "opt_steps": 3750
+    },
+    {
+      "epoch": 4,
+      "train_ce": 0.3740419955298305,
+      "val_ce": 0.646849986165762,
+      "epoch_time_s": 148.2444565296173,
+      "opt_steps": 5000
+    }
+  ]
+}

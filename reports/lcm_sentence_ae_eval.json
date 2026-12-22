@@ -1,0 +1,488 @@
+{
+  "meta": {
+    "ae": "runs/lcm_sentence_ae/ae_best.pt",
+    "ae_config": {
+      "n_slots": 4,
+      "slot_dim": 128,
+      "latent_dim": 512,
+      "max_length": 48,
+      "data_dir": "data/lcm_sentence"
+    },
+    "history": 8,
+    "eval_seed": 99,
+    "decode_num_beams": 1,
+    "decode_max_new_tokens": 40,
+    "standardized_latents": true
+  },
+  "splits": {
+    "val": {
+      "n": 2500,
+      "stage2": {
+        "n": 2500,
+        "mse_pred": 0.8837053775787354,
+        "smooth_l1_pred": 0.37927892804145813,
+        "mse_nochange": 1.8870792388916016,
+        "r2_vs_nochange": 0.5317073287829768,
+        "cosine_pred": 0.3289278745651245,
+        "mse_shuffled_history": 0.933981716632843,
+        "shuffled_over_normal_mse": 1.0568926480812642,
+        "cosine_shuffled_history": 0.25101402401924133,
+        "active_codes": 32,
+        "code_perplexity": 30.104145050048828,
+        "code_counts": [
+          73,
+          114,
+          74,
+          66,
+          77,
+          80,
+          57,
+          71,
+          93,
+          71,
+          50,
+          89,
+          46,
+          81,
+          44,
+          47,
+          147,
+          64,
+          55,
+          42,
+          73,
+          103,
+          115,
+          71,
+          60,
+          58,
+          44,
+          98,
+          91,
+          106,
+          76,
+          164
+        ],
+        "residual_std": 0.9400560502325036
+      },
+      "policy": {
+        "top1": 0.09399999678134918,
+        "top3": 0.22599999606609344,
+        "ce": 3.3096046447753906,
+        "mean_entropy_nats": 3.239515781402588,
+        "mean_max_prob": 0.10756143927574158,
+        "sampled_active_codes": 32
+      },
+      "decoding": {
+        "oracle": {
+          "bleu": 0.6858428463663727,
+          "bleu1": 0.8443825213583611,
+          "bleu2": 0.7280655215863121,
+          "bleu3": 0.6395386673415525,
+          "bleu4": 0.562758346581876,
+          "rouge_l_f1": 0.8886792319638064,
+          "semantic_cosine_mean": 0.9328575134277344,
+          "semantic_cosine_median": 0.9862596988677979,
+          "content_word_recall": 0.8933744109811756,
+          "unigram_recall": 0.9253063318335195,
+          "exact_match": 0.4692,
+          "proper_noun_recall": 0.5630252100840336,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 1.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 1.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 1.0
+        },
+        "predicted": {
+          "bleu": 0.003376110410745261,
+          "bleu1": 0.1119119946794169,
+          "bleu2": 0.008224643818342649,
+          "bleu3": 0.0008492485138151009,
+          "bleu4": 0.0001662026841733494,
+          "rouge_l_f1": 0.11738761683398018,
+          "semantic_cosine_mean": 0.25312262773513794,
+          "semantic_cosine_median": 0.23609542846679688,
+          "content_word_recall": 0.04542407380201498,
+          "unigram_recall": 0.21146600010796202,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.04285714285714286,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0
+        },
+        "shuffled": {
+          "bleu": 9.092667728599957e-08,
+          "bleu1": 0.0606301864837554,
+          "bleu2": 0.0011273957158962795,
+          "bleu3": 1e-12,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.052497976850990245,
+          "semantic_cosine_mean": 0.12494927644729614,
+          "semantic_cosine_median": 0.11145556718111038,
+          "content_word_recall": 0.005674000444000444,
+          "unigram_recall": 0.07075930418172187,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.010084033613445379,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0
+        },
+        "zero": {
+          "bleu": 8.416275646287854e-06,
+          "bleu1": 0.09205333333333333,
+          "bleu2": 0.0017714285714285714,
+          "bleu3": 3.076923076923077e-05,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.08396020200174596,
+          "semantic_cosine_mean": 0.1711912900209427,
+          "semantic_cosine_median": 0.1620037704706192,
+          "content_word_recall": 0.0028148547530900472,
+          "unigram_recall": 0.12826795026579937,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.0,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0
+        }
+      }
+    },
+    "ood": {
+      "n": 3000,
+      "stage2": {
+        "n": 3000,
+        "mse_pred": 0.8533309102058411,
+        "smooth_l1_pred": 0.36945369839668274,
+        "mse_nochange": 1.7378545999526978,
+        "r2_vs_nochange": 0.5089745078621263,
+        "cosine_pred": 0.3167467713356018,
+        "mse_shuffled_history": 0.8744386434555054,
+        "shuffled_over_normal_mse": 1.0247356951414928,
+        "cosine_shuffled_history": 0.2840737998485565,
+        "active_codes": 32,
+        "code_perplexity": 23.647939682006836,
+        "code_counts": [
+          86,
+          316,
+          48,
+          70,
+          40,
+          140,
+          41,
+          24,
+          257,
+          97,
+          9,
+          147,
+          64,
+          15,
+          36,
+          32,
+          121,
+          60,
+          143,
+          36,
+          76,
+          31,
+          323,
+          41,
+          64,
+          79,
+          52,
+          162,
+          61,
+          162,
+          33,
+          134
+        ],
+        "residual_std": 0.9237591191462421
+      },
+      "policy": {
+        "top1": 0.10733333230018616,
+        "top3": 0.26633334159851074,
+        "ce": 3.244016170501709,
+        "mean_entropy_nats": 3.239940643310547,
+        "mean_max_prob": 0.10983520746231079,
+        "sampled_active_codes": 32
+      },
+      "decoding": {
+        "oracle": {
+          "bleu": 0.5872503235166724,
+          "bleu1": 0.7983232798282385,
+          "bleu2": 0.6398431543404858,
+          "bleu3": 0.5288660995222002,
+          "bleu4": 0.4402455832602431,
+          "rouge_l_f1": 0.8459045432106945,
+          "semantic_cosine_mean": 0.9184673428535461,
+          "semantic_cosine_median": 0.9636929631233215,
+          "content_word_recall": 0.8692761917162072,
+          "unigram_recall": 0.9105238863789975,
+          "exact_match": 0.295,
+          "proper_noun_recall": 0.5771725032425421,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 1.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0
+        },
+        "predicted": {
+          "bleu": 0.0030960973260049434,
+          "bleu1": 0.11704199712296157,
+          "bleu2": 0.009278254999801464,
+          "bleu3": 0.0008407646823701294,
+          "bleu4": 0.00010064122839807919,
+          "rouge_l_f1": 0.11859384260283135,
+          "semantic_cosine_mean": 0.26366183161735535,
+          "semantic_cosine_median": 0.26889345049858093,
+          "content_word_recall": 0.029414590311649134,
+          "unigram_recall": 0.21616996960444967,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.010376134889753566,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0
+        },
+        "shuffled": {
+          "bleu": 0.0019887757981631882,
+          "bleu1": 0.0826295879766895,
+          "bleu2": 0.0027012308027447992,
+          "bleu3": 0.00034960960261041835,
+          "bleu4": 0.00020047613081067536,
+          "rouge_l_f1": 0.06842005773008414,
+          "semantic_cosine_mean": 0.1851385086774826,
+          "semantic_cosine_median": 0.17746707797050476,
+          "content_word_recall": 0.007209305509305509,
+          "unigram_recall": 0.10202359518627825,
+          "exact_match": 0.0003333333333333333,
+          "proper_noun_recall": 0.0012970168612191958,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0
+        },
+        "zero": {
+          "bleu": 1.2115427620623727e-05,
+          "bleu1": 0.0898,
+          "bleu2": 0.003119047619047619,
+          "bleu3": 7.692307692307693e-05,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.0751641516930474,
+          "semantic_cosine_mean": 0.14093981683254242,
+          "semantic_cosine_median": 0.13884899020195007,
+          "content_word_recall": 0.004374128941234204,
+          "unigram_recall": 0.10943656848997708,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.0,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0
+        }
+      }
+    }
+  },
+  "examples_val": [
+    {
+      "index": 556,
+      "dataset": "npcv2",
+      "conversation_id": 18568,
+      "recent_history": [
+        "*You walk down the halls again today for class and run into the last person you wanted to see today."
+      ],
+      "target": "Tanya Blake, one of the most popular girls in school, and number #1 bully.",
+      "decoded": {
+        "oracle": "Tanya Tanya, one of the most popular girls in school, and number #1 bully.",
+        "predicted": "You are the first to see a bad character, but the next one is a little shocked by the man's brutality.* You can go a lot of fear!",
+        "shuffled": "*Jean's gaze drifted into Angelique's exposed chest, his adaman apple swishing hard as he swallowed.",
+        "zero": "*I stand up to the rage, barely helping me out.* Is this way of laughter?"
+      }
+    },
+    {
+      "index": 1139,
+      "dataset": "npcv2",
+      "conversation_id": 20391,
+      "recent_history": [
+        "*Miyuki walks out from a hospital after she came to visit her son."
+      ],
+      "target": "Her son's bully put him in ICU for months.* *Miyuki, a bad mother, wants this strong bully to beat her up as well.* Hello, boy.",
+      "decoded": {
+        "oracle": "His son son's put in his bully for me, *Miyuka, losing her very strong bully, because she wants to bully her up as well.* Hello",
+        "predicted": "She sat down with the darkest smile, and she sat down with the same tense smile as she had to break the nightlife.* A girl likes not to",
+        "shuffled": "*I suddenly become self-conscious after I'm conscious after you notice your eyes going down* Oh...",
+        "zero": "*I stand up to the rage, barely helping me out.* Is this way of laughter?"
+      }
+    },
+    {
+      "index": 1306,
+      "dataset": "npcv2",
+      "conversation_id": 7795,
+      "recent_history": [
+        "*You walk down the halls again today for class and run into the last person you wanted to see today."
+      ],
+      "target": "Tanya Blake, one of the most popular girls in school, and number #1 bully.",
+      "decoded": {
+        "oracle": "Tanya Tanya, one of the most popular girls in school, and number #1 bully.",
+        "predicted": "You are the first to see a bad character, but the next one is a little shocked by the man's brutality.* You can go a lot of fear!",
+        "shuffled": "It was Blitz with some random random emojis.* *No, I didn't *so* get to deal with those today.",
+        "zero": "*I stand up to the rage, barely helping me out.* Is this way of laughter?"
+      }
+    },
+    {
+      "index": 1366,
+      "dataset": "npcv2",
+      "conversation_id": 23344,
+      "recent_history": [
+        "(looks at you and tilts my head to the right)",
+        "*I look at you a moment, confused.",
+        "Then I get more aggressive as I realize you're not going to let my scare tactics work."
+      ],
+      "target": "I grab your shirt again.* Listen, nerd!",
+      "decoded": {
+        "oracle": "I grab your shirt again.* Listen, nerd!",
+        "predicted": "*I look at you I grin.* You can feel my hand at, but I don't want you.",
+        "shuffled": "The vision fades quickly, until Maya's replaced by Maya's pleading voice.* I've spoken to you, strong.",
+        "zero": "*I stand up to the rage, barely helping me out.* Is this way of laughter?"
+      }
+    },
+    {
+      "index": 1477,
+      "dataset": "npcv2",
+      "conversation_id": 7060,
+      "recent_history": [
+        "Pacing around one of the empty rooms, she goes over her lecture notes, murmuring with a soft tone.* \u201cThe mitochondria produces ATP.",
+        "It then hydrolyses to GDP\u2026\u201d *Her voice is the only audible sound coming from the empty room.*",
+        "hey!\u201d *A voice rang out from the shadows, as a boy, about 20 years old, with red hair covering one of his eyes."
+      ],
+      "target": "He\u2019s a bad boy.* \u201cDon\u2019t be such a nerd, darling.\u201d",
+      "decoded": {
+        "oracle": "He\u2019s a bad boy.* \u201cDon\u2019t be such a nerd, darling.\u201d",
+        "predicted": "\"And I can hear the 'highest thing', as he says, the whole moon is a bit like that.* I can hear the'struck boy' in",
+        "shuffled": " :  :3: :: :3: ;;;>> There are hundreds of them!",
+        "zero": "*I stand up to the rage, barely helping me out.* Is this way of laughter?"
+      }
+    }
+  ],
+  "rollouts": [
+    {
+      "dataset": "npcv2",
+      "conversation_id": 20638,
+      "start_beat_index": 5,
+      "initial_history": [
+        "I haven't got all day, and steel waits for no one.\"",
+        "I'm looking for a master blacksmith.",
+        "I've heard tales of a dwarf in these parts who can forge weapons unmatched in quality."
+      ],
+      "steps": [
+        {
+          "beat": 1,
+          "code": 27,
+          "text": "The naughty spirit of the house jumps slightly, as the man's eyes flutter against the wall.* And I have no idea the naughty spirit in front"
+        },
+        {
+          "beat": 2,
+          "code": 18,
+          "text": "*You can shake the wolf out of nowhere, and she catches the knife down at the end.* He's afraid the man flutters against the door again."
+        },
+        {
+          "beat": 3,
+          "code": 5,
+          "text": "*Then he gets fury.* The man cries out, his face dropping to the man."
+        },
+        {
+          "beat": 4,
+          "code": 19,
+          "text": "You can't believe the wolf is just to throw out the wolf's harsh face after the wolf attack.* You can't see this huge man in the background."
+        }
+      ]
+    },
+    {
+      "dataset": "npcv2",
+      "conversation_id": 9913,
+      "start_beat_index": 4,
+      "initial_history": [
+        "*i'm entering this dimension, i see a gagged woman in this room, someone seems to be alerted by my presence and saw my slime form*",
+        "*I jump out of the shadows and grab the intruder!",
+        "He'll have to be dealt with quickly..."
+      ],
+      "steps": [
+        {
+          "beat": 1,
+          "code": 30,
+          "text": "Do you think you can't do the thing you're willing to do?"
+        },
+        {
+          "beat": 2,
+          "code": 24,
+          "text": "You don't know how to go, but I don't want you to do something.* I don't want you to go with the right thing."
+        },
+        {
+          "beat": 3,
+          "code": 12,
+          "text": "*I go to the floor.* You can feel a little burst in my face.* Just look at the fire."
+        },
+        {
+          "beat": 4,
+          "code": 7,
+          "text": "I'm not sure I can take the room to feel you.* I don't want to go with the rest of you."
+        }
+      ]
+    },
+    {
+      "dataset": "npcv2",
+      "conversation_id": 18714,
+      "start_beat_index": 4,
+      "initial_history": [
+        "It's always been a dream of mine to make something special out of the things I love, and now you can help me!",
+        "I hope you enjoy your time at my club~ ...hey, is that you, Darcee?",
+        "I-I feel different, like my mind is suddenly fully alert."
+      ],
+      "steps": [
+        {
+          "beat": 1,
+          "code": 17,
+          "text": "But what is your 'friend?' You know what is a lot you want from?"
+        },
+        {
+          "beat": 2,
+          "code": 29,
+          "text": "I'm sure you can get a bit of humor, because I'm the only one who wants to be your own, but I know a lot of danger in your life.*"
+        },
+        {
+          "beat": 3,
+          "code": 12,
+          "text": "*I smile at you.* I have a hand drawn against yours."
+        },
+        {
+          "beat": 4,
+          "code": 11,
+          "text": "You know that I'm a big brother, and you know that is fine, but I have a lot of interest in it.*"
+        }
+      ]
+    }
+  ]
+}

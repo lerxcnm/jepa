@@ -1,0 +1,35 @@
+{
+  "best_epoch": 2,
+  "best_val_ce": 0.36782611533999443,
+  "config": {
+    "data_dir": "data/lcm_sentence",
+    "out": "runs/lcm_sentence_ae_ft2",
+    "device": "auto",
+    "epochs": 2,
+    "init_from": "runs/lcm_sentence_ae_ft/ae_best.pt",
+    "batch_size": 64,
+    "lr": 0.0002,
+    "enc_lr": 2e-05,
+    "max_length": 48,
+    "val_samples": 512,
+    "log_every": 200,
+    "seed": 2031,
+    "max_steps": 0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_ce": 0.26430440330803395,
+      "val_ce": 0.42842498421669006,
+      "epoch_time_s": 149.42936372756958,
+      "opt_steps": 1250
+    },
+    {
+      "epoch": 2,
+      "train_ce": 0.23743641193956136,
+      "val_ce": 0.36782611533999443,
+      "epoch_time_s": 143.64654302597046,
+      "opt_steps": 2500
+    }
+  ]
+}

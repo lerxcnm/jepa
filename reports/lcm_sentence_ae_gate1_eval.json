@@ -1,0 +1,179 @@
+{
+  "ae": "runs/lcm_sentence_ae_ft2/ae_best.pt",
+  "ae_config": {
+    "n_slots": 4,
+    "slot_dim": 128,
+    "latent_dim": 512,
+    "max_length": 48,
+    "data_dir": "data/lcm_sentence"
+  },
+  "splits": {
+    "val": {
+      "n": 2500,
+      "metrics": {
+        "bleu": 0.7175802079845391,
+        "bleu1": 0.8633603550843016,
+        "bleu2": 0.7588164573871227,
+        "bleu3": 0.6745126616870104,
+        "bleu4": 0.6000160346348112,
+        "rouge_l_f1": 0.9028872140385829,
+        "semantic_cosine_mean": 0.9409780502319336,
+        "semantic_cosine_median": 0.9917343854904175,
+        "content_word_recall": 0.9064478103595751,
+        "unigram_recall": 0.9350744018723035,
+        "exact_match": 0.4888,
+        "proper_noun_recall": 0.5865546218487395,
+        "proper_noun_count": 1190,
+        "keyword_nerd_count": 3,
+        "keyword_nerd_recall": 1.0,
+        "keyword_glasses_count": 2,
+        "keyword_glasses_recall": 1.0,
+        "keyword_bully_count": 6,
+        "keyword_bully_recall": 1.0
+      },
+      "probe_noun_metrics": {
+        "content_word_recall": 0.9094767501017501,
+        "unigram_recall": 0.9342130974532291,
+        "exact_match": 0.5,
+        "proper_noun_recall": 0.631578947368421,
+        "proper_noun_count": 19,
+        "keyword_nerd_count": 5,
+        "keyword_nerd_recall": 1.0,
+        "keyword_glasses_count": 26,
+        "keyword_glasses_recall": 0.8846153846153846,
+        "keyword_bully_count": 13,
+        "keyword_bully_recall": 1.0
+      }
+    },
+    "ood": {
+      "n": 3000,
+      "metrics": {
+        "bleu": 0.6322530223655801,
+        "bleu1": 0.8222576240327719,
+        "bleu2": 0.6820046764018176,
+        "bleu3": 0.5785184485283696,
+        "bleu4": 0.49255097371230994,
+        "rouge_l_f1": 0.8665927240237846,
+        "semantic_cosine_mean": 0.9283405542373657,
+        "semantic_cosine_median": 0.9717533588409424,
+        "content_word_recall": 0.8857741830766986,
+        "unigram_recall": 0.9221864764475789,
+        "exact_match": 0.31066666666666665,
+        "proper_noun_recall": 0.582360570687419,
+        "proper_noun_count": 771,
+        "keyword_nerd_count": 0,
+        "keyword_nerd_recall": 0.0,
+        "keyword_glasses_count": 6,
+        "keyword_glasses_recall": 1.0,
+        "keyword_bully_count": 0,
+        "keyword_bully_recall": 0.0
+      },
+      "probe_noun_metrics": {
+        "content_word_recall": 0.8839189953944052,
+        "unigram_recall": 0.9192409417531502,
+        "exact_match": 0.09836065573770492,
+        "proper_noun_recall": 0.6666666666666666,
+        "proper_noun_count": 15,
+        "keyword_nerd_count": 3,
+        "keyword_nerd_recall": 1.0,
+        "keyword_glasses_count": 51,
+        "keyword_glasses_recall": 0.9411764705882353,
+        "keyword_bully_count": 1,
+        "keyword_bully_recall": 0.0
+      }
+    }
+  },
+  "pairs_10": [
+    {
+      "split": "val",
+      "index": 1366,
+      "original": "I grab your shirt again.* Listen, nerd!",
+      "reconstructed": "I grab your shirt again.* Listen, nerd!"
+    },
+    {
+      "split": "val",
+      "index": 1732,
+      "original": "(She is a beautiful 21 year old girl with shoulder length black hair, purple eyes and very beautiful hourglass figure.",
+      "reconstructed": "(She is a beautiful 21 year old girl with full shoulder length hair, black hair, purple eyes and very beautiful picture gallery.*"
+    },
+    {
+      "split": "val",
+      "index": 556,
+      "original": "Tanya Blake, one of the most popular girls in school, and number #1 bully.",
+      "reconstructed": "Tanya Tanya, one of the most popular girls in school, and number #1 bully."
+    },
+    {
+      "split": "val",
+      "index": 0,
+      "original": "Laurien: *Her eyes narrow dangerously at his words, lips curling into a sneer.* An understanding?",
+      "reconstructed": "Laurie: *Her eyes narrow narrow dangerously at his words, lips curling into a sneer.* An understanding?"
+    },
+    {
+      "split": "val",
+      "index": 1,
+      "original": "*A harsh, mirthless laugh escapes her.* You truly are more foolish than I gave you credit for, human.",
+      "reconstructed": "*A harsh, mirthless escape escapes her.* You truly are more than foolish you are more than worthy of credit, I gave for you."
+    },
+    {
+      "split": "ood",
+      "index": 430,
+      "original": "She raised her hands up then and wrapped both around the piece of glass he held.",
+      "reconstructed": "She raised her hands up and then wrapped them back and then wrapped around the piece of glass he held."
+    },
+    {
+      "split": "ood",
+      "index": 5,
+      "original": "She tossed her towel over her shoulder and walked up to the shower, looking up for a face first and seeing Zena.",
+      "reconstructed": "She tossed her towel over her shoulder and walked up to the shower, looking up for a face, looking up for a face and seeing Zena."
+    },
+    {
+      "split": "ood",
+      "index": 0,
+      "original": "Violet grew up in an all girls house.",
+      "reconstructed": "Violet grew up in an all girls house."
+    },
+    {
+      "split": "ood",
+      "index": 1,
+      "original": "Because they were all women, they were all extremely comfortable with themselves and their nudity.",
+      "reconstructed": "Because they were all women, they were all very comfortable with themselves and their nudity."
+    },
+    {
+      "split": "ood",
+      "index": 2,
+      "original": "That particular day was wild.",
+      "reconstructed": "That particular day was wild."
+    }
+  ],
+  "noun_checks": {
+    "val_nerd": {
+      "count": 5,
+      "recall": 1.0
+    },
+    "val_glasses": {
+      "count": 26,
+      "recall": 0.8846153846153846
+    },
+    "val_bully": {
+      "count": 13,
+      "recall": 1.0
+    },
+    "ood_nerd": {
+      "count": 3,
+      "recall": 1.0
+    },
+    "ood_glasses": {
+      "count": 51,
+      "recall": 0.9411764705882353
+    },
+    "ood_bully": {
+      "count": 1,
+      "recall": 0.0
+    }
+  },
+  "gate1_pass_noun_heuristic": true,
+  "gate1_criteria": {
+    "proper_noun_recall_min_0.50": true,
+    "keyword_recall_min_0.50_when_count_ge_5": true
+  }
+}
