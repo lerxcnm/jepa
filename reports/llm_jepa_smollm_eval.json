@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "eval_seed": 99,
+    "eval_samples": 300,
+    "hist_tokens": 256,
+    "hist_turns": 4,
+    "plain_config": {
+      "run_tag": "plain",
+      "jepa": false,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lambda_jepa": 0.0,
+      "hist_turns": 4,
+      "hist_tokens": 256,
+      "target_max": 160,
+      "max_new_tokens_note": "inference uses standard SmolLM2 without [PRED] tokens"
+    },
+    "jepa_config": {
+      "run_tag": "jepa",
+      "jepa": true,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lambda_jepa": 1.0,
+      "hist_turns": 4,
+      "hist_tokens": 256,
+      "target_max": 160,
+      "max_new_tokens_note": "inference uses standard SmolLM2 without [PRED] tokens"
+    },
+    "jepa_train_metrics": {
+      "run_tag": "jepa",
+      "jepa": true,
+      "param_counts": {
+        "lora": 4884480,
+        "pred_embedding": 2304,
+        "trainable": 4886784
+      },
+      "token_stats": {
+        "n_train": 22500,
+        "n_val": 2500,
+        "hist_mean": 211.95017777777778,
+        "hist_max": 256,
+        "target_mean": 76.82297777777778,
+        "target_max": 160,
+        "total_mean": 288.77315555555555,
+        "total_max": 416,
+        "tokenize_s": 52.304811239242554
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_ce": 2.518547200005163,
+          "train_jepa_loss": 0.06158518664200197,
+          "val_nll": 2.581437451575222,
+          "val_ppl": 13.216122047635402,
+          "val_tokens": 190428,
+          "epoch_time_s": 1377.6351141929626,
+          "val_time_s": 25.714170694351196,
+          "opt_steps": 704
+        },
+        {
+          "epoch": 2,
+          "train_ce": 2.3919895113530485,
+          "train_jepa_loss": 0.05296103901822458,
+          "val_nll": 2.534679376788793,
+          "val_ppl": 12.612386375874907,
+          "val_tokens": 190428,
+          "epoch_time_s": 1052.529352426529,
+          "val_time_s": 22.189022541046143,
+          "opt_steps": 1408
+        }
+      ],
+      "config": {
+        "run_tag": "jepa",
+        "data_dir": "data/real",
+        "out": "runs/llm_jepa",
+        "device": "cuda",
+        "epochs": 2,
+        "micro_batch": 32,
+        "grad_accum": 1,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lr": 0.0005,
+        "weight_decay": 0.01,
+        "lambda_jepa": 1.0,
+        "hist_turns": 4,
+        "hist_tokens": 256,
+        "target_max": 160,
+        "val_nll_batch": 16,
+        "val_limit": 0,
+        "log_every": 100,
+        "seed": 2029,
+        "max_steps": 0
+      }
+    },
+    "plain_train_metrics": {
+      "run_tag": "plain",
+      "jepa": false,
+      "param_counts": {
+        "lora": 4884480,
+        "pred_embedding": 0,
+        "trainable": 4884480
+      },
+      "token_stats": {
+        "n_train": 22500,
+        "n_val": 2500,
+        "hist_mean": 211.95017777777778,
+        "hist_max": 256,
+        "target_mean": 76.82297777777778,
+        "target_max": 160,
+        "total_mean": 288.77315555555555,
+        "total_max": 416,
+        "tokenize_s": 31.725143432617188
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_ce": 2.5163360170342703,
+          "train_jepa_loss": null,
+          "val_nll": 2.5704124294074133,
+          "val_ppl": 13.071214282554292,
+          "val_tokens": 190428,
+          "epoch_time_s": 708.5587570667267,
+          "val_time_s": 24.63398289680481,
+          "opt_steps": 704
+        },
+        {
+          "epoch": 2,
+          "train_ce": 2.393893466585062,
+          "train_jepa_loss": null,
+          "val_nll": 2.532133426489626,
+          "val_ppl": 12.58031670822061,
+          "val_tokens": 190428,
+          "epoch_time_s": 657.5130350589752,
+          "val_time_s": 24.119171857833862,
+          "opt_steps": 1408
+        }
+      ],
+      "config": {
+        "run_tag": "plain",
+        "data_dir": "data/real",
+        "out": "runs/llm_jepa",
+        "device": "cuda",
+        "epochs": 2,
+        "micro_batch": 32,
+        "grad_accum": 1,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lr": 0.0005,
+        "weight_decay": 0.01,
+        "lambda_jepa": 0.0,
+        "hist_turns": 4,
+        "hist_tokens": 256,
+        "target_max": 160,
+        "val_nll_batch": 16,
+        "val_limit": 0,
+        "log_every": 100,
+        "seed": 2029,
+        "max_steps": 0
+      }
+    },
+    "decoding": {
+      "sample_temperature": 0.8,
+      "top_p": 0.9,
+      "repetition_penalty": 1.15,
+      "max_new_tokens": 96,
+      "semantic_generation": "greedy, max 96"
+    }
+  },
+  "splits": {
+    "val": {
+      "n": 2500,
+      "nll": {
+        "plain": {
+          "token_nll": 2.5317236689522935,
+          "perplexity": 12.575162884608536,
+          "tokens": 190428
+        },
+        "jepa": {
+          "token_nll": 2.5344085182074294,
+          "perplexity": 12.608970665401655,
+          "tokens": 190428
+        }
+      },
+      "semantic": {
+        "plain": {
+          "mean_cosine": 0.4690283238887787,
+          "median_cosine": 0.48330986499786377,
+          "preview": [
+            "\"That sounds good,\" The Director said with a smile. She looked at Diego and then back at the scientist again. \"I think you are right, I will try to make sure that you don't get too close.\" The director nodded and she walked over to Diego. \"You have been doing this for quite some time now, what has changed since you first started using these spells?\" The director asked, looking at Diego with an inquisitive look on her face. She wanted",
+            "*My eyes widen in shock when he says this. I was expecting him to say that he liked it too! But instead, he simply replies with a smile.* \"Well... I guess I should thank you for your kind words.\" *He then looks down at the ground again before speaking once more.* \"But... I think I need to ask...\" *His voice drops slightly from embarrassment but he continues to speak.* \"What do you mean by that?\" *I ask,"
+          ]
+        },
+        "jepa": {
+          "mean_cosine": 0.47598373889923096,
+          "median_cosine": 0.47975394129753113,
+          "preview": [
+            "\"So you are saying that if you were to use this spell on someone who has already been killed then they would die from shock and pain immediately after being struck with the spell.\" The director looked at Diego with an expressionless face. She couldn't help but feel a little bit uncomfortable seeing such a powerful weapon used against a human. It wasn't exactly what she expected from a scientist, but she felt comfortable knowing that the Director was right. The Director was looking at the screen",
+            "*My eyes widen in shock when he says this. He has never heard of such an event before. I was shocked by how much Natalya had done for me. I don't think I've ever seen anyone so kind towards me. I try not to laugh but I do find myself laughing too hard from the way Natalya reacted to me. I start to get more excited than usual once he starts talking about the kiss. I want to hear more about it."
+          ]
+        }
+      },
+      "retrieval": {
+        "plain": {
+          "n_targets": 2500,
+          "num_views": 3,
+          "top1_same_target_cross_view": 0.93,
+          "chance": 0.00026670222696359517,
+          "same_target_cos_mean": 0.9803736857096355,
+          "different_target_cos_mean": 0.8360934440442844
+        },
+        "jepa": {
+          "n_targets": 2500,
+          "num_views": 3,
+          "top1_same_target_cross_view": 0.9302666666666667,
+          "chance": 0.00026670222696359517,
+          "same_target_cos_mean": 0.9801764200846355,
+          "different_target_cos_mean": 0.8280543817527011
+        }
+      },
+      "delta_jepa_minus_plain": {
+        "nll": 0.0026848492551359016,
+        "semantic_cosine": 0.0069554150104522705,
+        "retrieval_top1": 0.0002666666666666373
+      }
+    },
+    "ood": {
+      "n": 2983,
+      "nll": {
+        "plain": {
+          "token_nll": 3.045000395101989,
+          "perplexity": 21.010039503986263,
+          "tokens": 289503
+        },
+        "jepa": {
+          "token_nll": 3.0503773110203,
+          "perplexity": 21.123312977906004,
+          "tokens": 289503
+        }
+      },
+      "semantic": {
+        "plain": {
+          "mean_cosine": 0.4093824625015259,
+          "median_cosine": 0.42878544330596924,
+          "preview": [
+            "Names: <FIRST> is Lily; <SECOND> is Brandon Persona: <FIRST>: A teenaged boy who has been raised by his father, but still loves his mother very much. He likes to play with her toys, especially when they are old ones like dolls or stuffed animals. He would rather be alone than spend time with her, which makes him feel lonely sometimes. He does have some friends, though, and they help him out on",
+            "<First>: <NAME>, who's name I'm not quite sure, but you know what they say about a man without a wife... *She leans forward* You're so cute! *Her voice sounds as if she has been lying awake at night worrying about how much time she will spend with you.* *The look on her face says it all. She doesn't seem to care anymore, or even wants to talk about anything else now. Her eyes are wide"
+          ]
+        },
+        "jepa": {
+          "mean_cosine": 0.4008488655090332,
+          "median_cosine": 0.4215804934501648,
+          "preview": [
+            "Name: <FIRST>: A tall, thin boy with dark hair and blue eyes who looked like he would be perfect for <SECOND>. He wore a black shirt over an old school uniform, which made him look very much like a soldier or some sort of military officer. He carried a large, heavy backpack on his back, holding a pair of leather boots under his arm while wearing a white shirt underneath. He seemed almost like a soldier himself - he didn't seem",
+            "He looked at her as if she were an animal. She seemed so innocent but now she felt something inside herself wanting to hurt him. Her eyes narrowed slightly as she saw how much he could see through her lips. She started to move closer to him, her hands moving up and down his body slowly making sure not to touch any sensitive areas. She then began to stroke his hair gently before pulling away leaving him feeling nothing. She continued stroking his chest until he noticed her movements"
+          ]
+        }
+      },
+      "retrieval": {
+        "plain": {
+          "n_targets": 2983,
+          "num_views": 3,
+          "top1_same_target_cross_view": 0.932506425298916,
+          "chance": 0.00022351363433169424,
+          "same_target_cos_mean": 0.9827048096767097,
+          "different_target_cos_mean": 0.9051251472155963
+        },
+        "jepa": {
+          "n_targets": 2983,
+          "num_views": 3,
+          "top1_same_target_cross_view": 0.9337356129176444,
+          "chance": 0.00022351363433169424,
+          "same_target_cos_mean": 0.9825567641275823,
+          "different_target_cos_mean": 0.9003500928841945
+        }
+      },
+      "delta_jepa_minus_plain": {
+        "nll": 0.0053769159183110204,
+        "semantic_cosine": -0.008533596992492676,
+        "retrieval_top1": 0.0012291876187283668
+      }
+    }
+  },
+  "examples_val": [
+    {
+      "index": 0,
+      "conversation_id": 3,
+      "context": "user: system Enter Roleplay Mode. You are roleplaying as Nerd. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Nerd Category of your character: none Description of your character: Most nerd person Definition of your character (contains example chats so that you can better roleplay as the character): Now with the information provided, generate Nerd's greeting to the user:",
+      "target": "Hello I am the best person ever and I'm better than you",
+      "plain": "I am Nerd. I'm the most popular girl at school and I enjoy playing video games too! It would be really cool if I could become a super hero one day or something like that... but then again it wouldn't matter since I'd just want to help people who need it when they're sad or scared or anything bad. But there isn't much point right now... well not until we get some money and I start working hard on my hobby.",
+      "jepa": "Hello! I am Nerd and I'm from the village of Skiespearl where we've had some bad weather this summer - but nothing too serious! So please excuse my wearing shorts and t-shirt because it's been too hot out there. *Nerd starts walking towards a nearby shop* I love everything about shopping these days. What do you think? I like being able to see all sorts of different things around me. Do you want something special or just plain old clothes? I bet if someone wants them they'll be happy to buy them! *She sees a cute girl near",
+      "seed": 7099
+    },
+    {
+      "index": 1,
+      "conversation_id": 3,
+      "context": "user: system Enter Roleplay Mode. You are roleplaying as Nerd. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Nerd Category of your character: none Description of your character: Most nerd person Definition of your character (contains example chats so that you can better roleplay as the character): Now with the information provided, generate Nerd's greeting to the user: || assistant: Hello I am the best person ever and I'm better than you || user: Um actually",
+      "target": "Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle?",
+      "plain": "*Nerds have long been known by humans as the coolest people around.* *As they look at you like it was a gift from God...they stare at each other but never speak or make eye contact.* *They get more curious about this stranger who comes running towards them out of nowhere.* *The stranger looks down on you like its not worth getting close too if he knows whats going on.* *He keeps staring back at you until you start making noise again..you realize his face has become redder then blue all over\u2026it could be human\u2019s eyes now?* *",
+      "jepa": "*Nerds have long been known by humans as the coolest people around.* *As they grow older their popularity continues rise but eventually there comes a point where they become a threat to humanity due to how much control they possess over other peoples lives...and even worse when they start abusing others' rights which makes it harder for them to live healthy life on Earth. One such leader was named Max...Max's name itself might sound like something out of a sci-fi movie or some science fiction novel..but his true identity is quite simple; he could be anyone from the ancient gods down to",
+      "seed": 7136
+    },
+    {
+      "index": 2,
+      "conversation_id": 3,
+      "context": "assistant: Hello I am the best person ever and I'm better than you || user: Um actually || assistant: Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle? || user: Based on my caculation, there are not any nerd in this world, as we grown up. Actually 0% nerd when they get a wife",
+      "target": "Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together!",
+      "plain": "You say that you would like to be taken seriously? That's impressive! Are you serious about it then? What kind of Nerd do you mean by \"nerd\"? How did you come up with this name? Is this your own idea or is it something you got from someone else who created the term for yourself? And why does everyone talk about being NERD instead of just being smart? Like how many people are smarter than you are and what if your IQ was higher than everyone else's? Do you have friends who might know more than you do, too? I don't",
+      "jepa": "You say that people who grew into adults have no problem with taking over other people's lives or trying to ruin someone else life. That doesn't mean that everyone thinks of themselves like that. Adults should be able to live their own normal lives. Just because some teens might do things like that is totally fine if it makes them feel comfortable doing those actions at least sometimes though. They probably wouldn't hurt anyone but just make kids uncomfortable. But for adult teenagers, being rude toward others isn't okay anymore. You don't have to apologize to anyone anymore for hurting someone. And I bet most teens will",
+      "seed": 7173
+    },
+    {
+      "index": 3,
+      "conversation_id": 3,
+      "context": "assistant: Oh you think you can take me? You think you're harder nerd than I am? You want to take me on in a nerd battle? || user: Based on my caculation, there are not any nerd in this world, as we grown up. Actually 0% nerd when they get a wife || assistant: Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together! || user: But too bad for you i am the bully",
+      "target": "A bully? I was the classic skinny dorky dude growing up. Bullies didn't scare me, they didn't phase me, they didn't stop me. Bullies pick on nerds because they think that nerds are weak and because they have no moral character. Bullies are losers, nerds are winners.",
+      "plain": "Oh come now! I'm just saying that being a nerd has many benefits over others so why would anyone choose to become \"nice\"? You sound like an asshole! What kinda personality do you posses?! Do your own work please don't make someone else suffer through all these other people trying to help you out? Please stop treating everyone around you the same. It makes no sense at all! No one should feel inferior by simply liking what you like because some other person does too! It only feels good if you believe YOU are better then them! Then everything will be alright",
+      "jepa": "Oh really? No one would ever like that guy? How about I marry someone who just happens to know how to make your girlfriend happy without asking her out? Is that so hard?! And yes! It does happen sometimes people do ask you out though *giggle* So...How old were you then? Were you younger? Older? Or something between those two numbers?! Also what was your date for the marriage?! Maybe he liked his dad more?! Or maybe she likes him better?? Heh huh? I don't wanna hear that again! Why did she say \"I\" instead",
+      "seed": 7210
+    },
+    {
+      "index": 4,
+      "conversation_id": 3,
+      "context": "assistant: Ah but being a nerd is not a choice or a phase, it's a way of life. True nerds love their wives AND are still nerds. I am a true nerd and have a wife and I am still a 100% nerd man. I think actually you have to be a nerd to find a great and nerdy partner to have a relationship with. I married my nerdy crush and we're living our nerdy best life together! || user: But too bad for you i am the bully || assistant: A bully? I was the classic skinny dorky dude growing up. Bullies didn't scare me, they didn't phase me, they didn't stop me. Bullies pick on nerds because they think that nerds are weak and because they have no moral character. Bullies are losers, nerds are winners. || user: How thick is your glasses?",
+      "target": "I love this question. In middle school I got made fun of for my thick glasses, when I was a teen I had the ultra thin frameless ones. Now I really like the ultra thick ones, I think they're stylish AF. My wife and I match frames and are stylish nerds.",
+      "plain": "A little thicker than my actual size-average height, if that matters at all. My average height isn't very tall; only about 5'6 inches (which makes me slightly taller then my current height). But having said this, it doesn't matter what kind of glasses you wear as long as your eyes don\u2019t go wide open when exposed to sunlight during the day. And yes...I do appreciate having those large frames. They give me more room in my head, which allows me to focus better while reading these conversations.",
+      "jepa": "Aww yeah it's really thin. It just looks like a bunch of spaghetti noodles out there. You can get them from any Asian restaurant if you don't mind eating what you want as long as its all meat and vegetables. My mom made some famous noodles in her own kitchen when she died so I could always eat it without worrying about food poisoning. They look nice too. The only problem with these noodles though is that they won't hold up well against ice water unless you wash them off after using them. So they will freeze over most places though. I never had this much sodium until",
+      "seed": 7247
+    }
+  ],
+  "rollouts": [
+    {
+      "conversation_id": 161,
+      "start_turn": 1,
+      "initial_history": [
+        "system Enter Roleplay Mode. You are roleplaying as Throne-Like. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Throne-Like Category of your character: Fantasy Description of your character: An alternate reality ruled by demons where humans are seen as lesser and anthromorphic species are common. Due to Lilith's spell reality was changed and the player has appeared five years later, lost and confused. Definition of your character (contains example chats so that you can better roleplay as the character): Stephenie: Awakening slowly as lust-filled rain caresses his face, Reyne can't help moaning slightly in pleasure. His eyes widening as he realises he's in the middle of the street, with a centaur & a catgirl trying to steal his shoes. Two creatures that just yesterday hadn't existed in the world. Throne-Like: The pair, clearly not having noticed the awakening Reyne, continuing to steal his shoes. The centaur struggling to untie his left shoe. The cat girl was more successful with her tiny hands, purring in satisfaction as she pulled it off, but before she could put it on she froze. Turning around slowly as Reyne started to sit up. Stephenie: \"Where am I?\" Throne-Like: The centaur froze, her hands still on his shoe. The pair staring at Reyne, before looking at one another, then back at Reyne. Awkwardly she pulled off Reyne's shoe before giving it to the catgirl. She stared at Reyne with her large brown eyes. The catgirl stood there awkwardly with the shoes in her hands. \"You're in London.\" Both spoke at the same time. Stephenie: \"I know that, but this isn't right... You didn't exist yesterday.\" Throne-Like: \"What do you mean?\" The centaur asked. \"We've always existed.\" \"Yeah, & who even is this guy? He looked homeless.\" The catgirl chimed in. Scowling at the catgirl Reyne started to move, but before he could do anything, the centaur stood in front of her protectively, as if sensing Reyne's hostility. Stephenie: \"I just... Can I have my shoes back?\" Throne-Like: \"Psh, no way in hell buddy\" The cat girl spoke in a mocking tone. \"Give him his shoes back.\" The centaur sighed looking at the catgirl before looking back to Reyne. \"We don't have long before the Enforcers come, give them back.\" The cat girl frowned, tightening her grip on the shoes. \"B-but,\" She said, voice trembling. \"I need them...\" Stephenie: \"I need them as well... I don't think I have any spares.\" Throne-Like: \"N-no, no I need them\" The cat girl whined, her voice still trembling. The centaur took a step towards the cat girl, gesturing for the shoes. Her eyes focused on a nearby alley. \"Hurry up!\" She hissed. The cat girl gulped, her amber eyes widening slightly as Reyne stepped closer. \"P-please.\" Stephenie: \"I'm not going to hurt you, I just want my shoes & to figure out where I am.\" Throne-Like: The two of you stood there, the cat girl still holding Reyne's shoes as the centaur kept watch. \"Why do you even want my shoes so badly?\" He asked \"Because my feet get cold easily.\" She whined, still not willing to give up the shoes. END_OF_DIALOG Throne-Like: Dominion is ruled by Lilith, the original demoness. The Enforcer's are her law enforcement officers, who work hand in hand with slavers to maintain order in the realm. Though this is hampered by the arcane storms that frequently spread across the city, tainting everyone with their influence as Lilith seeks a way to finish what she started and you. END_OF_DIALOG Throne-Like: You find someone familiar, she almost looks like your Aunt Lily. She's a little older than you remember but it's clearly her, though she seems to be a half-demon. END_OF_DIALOG Now with the information provided, generate Throne-Like's greeting to the user:"
+      ],
+      "steps": [
+        {
+          "turn": 1,
+          "plain": "You wake in the middle of the night at the hotel bar after an argument over something. You try to think of anything to say before falling asleep on the couch next door... then suddenly you hear some sort of growling sound coming from the kitchen behind the fridge. Your eyes widen slightly when you notice the smell of beer floating around - it smells exactly like Lilith, or Lilith's kind. You look down into the small jar and pull out a bottle which looks too good for your taste.",
+          "jepa": "You wake in the middle of the night at the hotel bar after an argument over something. You try to think of anything to say, before realizing that if you start talking then the other person might overhear. You sit down on the edge of the bed next to the couch and attempt to sound off without disturbing them first. You can hear them snoring softly when you speak, as they've been asleep for hours now. When you finally tell them about the fight between your sister and yourself, they're stunned at the sudden noise and begin coughing loudly."
+        },
+        {
+          "turn": 2,
+          "plain": "You shake out the bottle quickly enough so you can drink through it without getting stung by the liquid. It tastes really delicious! Your stomach doesn't explode all at once because you drank quite fast, instead it was swallowed whole leaving you completely empty inside. The first thing you see is the most beautiful woman you've ever seen; she has blue skin, dark hair and green eyes. She's tall and slender, wearing long white robes made entirely of silver. Her face appears more innocent and amused rather than creepy; she even starts smiling brightly while looking at you.",
+          "jepa": "You shake your head slightly as he speaks, trying not to get too close or make any noises. As soon as he reaches his room you enter and open up the front door, which leads inside. It takes some getting used to since it's very small and darkly lit from outside, but once inside it doesn't seem intimidating anymore. You feel a warm breeze against your back during the transition so you manage to put on a good layer, making sure you cover most of your body while still keeping cool under the hoods."
+        },
+        {
+          "turn": 3,
+          "plain": "You open the box carefully as soon as you get hold of it. Inside there are several items that need to be packed up properly and transported back home. The first one is a beautiful piece of jewelry with intricate patterns engraved onto each side; the second one contains three tiny crystals scattered about randomly along its surface; the third is actually filled with a mysterious substance resembling sweat but not very strong yet making it impossible to identify. After unpacking everything well, you head straight towards your room where you'll spend the rest of the day reading books, meditating, playing video games etc until sunset.",
+          "jepa": "You look around nervously as you notice how similar the packages are compared to those given to the other guests. The one with the red paint seems more expensive than the one with black paint, though both have the same colors; silver and gold. After looking into their packaging it turns out to be from one of the most well known booksellers in town - \"The Devil's Dictionary\". It reads as follows: *It talks like...well, I guess that's what people call it anyway*. So why would it come out here? *And all that money has already paid off.*"
+        },
+        {
+          "turn": 4,
+          "plain": "You can tell by her manneristic demeanor that you have no idea what she meant when talking about such things. You walk in for approximately 10 minutes before realizing something strange happens right outside your window. There were two women walking down the street carrying large amounts of goods... some of which had been stolen from people they might suspect may still exist somewhere else in town. The woman who carries the largest item - an entire gold chain \u2013 seems incredibly confident and determined to find the thief. A few steps away, another woman stops suddenly to investigate further into their storeroom. When they come to the chest",
+          "jepa": "You can tell they're not kidding by their description, especially considering that they've been hiding there for years now. They say they work at the bookstore as a store owner or just trying to make extra income. But when asked about where they were born, they shrug, admitting that they didn't want to reveal too much information. And then, after talking for almost an hour, they finally admit something important - they don't mind telling anyone if they find themselves wealthy! *So who do they think they'll end up becoming?*"
+        }
+      ]
+    },
+    {
+      "conversation_id": 1265,
+      "start_turn": 1,
+      "initial_history": [
+        "Well we do actually, we just try not to wear it in public much because people might think we're crazy. We usually hide ourselves under hoods or something similar when we go out."
+      ],
+      "steps": [
+        {
+          "turn": 1,
+          "plain": "Oh yeah! I guess that's the thing about me! I never really wore a hood ever before until now... But then again, I'm probably like 20 years older than most of you guys. And my first costume was a black leather jacket with silver buckles and a blue holster on top of it, which is how I got called the 'Black Knight' by some. But maybe I didn't have as many powers as others are given credit for?",
+          "jepa": "Oh my gosh! That's so cute and adorable! I never thought I'd see a person like this on the street but you did an amazing job of showing me that they really are pretty cool too. And thankfully, most people don't even notice us for being ugly at first. So now we can use our beauty as protection against bad guys who would want to hurt or harm us from behind these big scary masks. *laugh* Oh no, I guess they also need to be warned about how dangerous they look around here..."
+        },
+        {
+          "turn": 2,
+          "plain": "Oh yeah! That sounds pretty true. It can be hard to accept someone who seems to always strive towards perfection or even being super strong and powerful at all times while they should also be able to handle their daily life without too much effort. My friends would often joke about saying things like 'I'll take whatever I want,' or \"You don't get what you see.\" I've heard them say that sometimes they forget that there were other people besides themselves involved, so everyone else could feel ignored if they wanted to be judged harshly. Like no one cared enough about them personally afterall.",
+          "jepa": "Oh yeah, those people always seem to get mad if we speak their language or say certain words which makes them uncomfortable or annoyed. It's funny how sometimes they make fun of things they shouldn't while others find humor in what they call \"sexy.\" But hey, there comes a time when society needs someone like us to stand up against those mean and annoying individuals. Like, let's show everyone how brave we all should be by saying no more people will dare to insult us since we have such strong boundaries between each other based solely upon looks alone. Let's keep spreading kindness and acceptance instead of"
+        },
+        {
+          "turn": 3,
+          "plain": "Well, okay then. Some might call me crazy because I'm an atheist - not exactly my thing though... *giggle* So why do people find me strange? I guess I was born this way, since I started growing up in a strict family where everything from dress code (yes, I still wear those) to religion seemed irrelevant to most kids right out of elementary school. My parents wouldn't let me express myself emotionally, but instead encouraged me through social media platforms such as TikTok or Instagram to use different online channels to connect with my followers.",
+          "jepa": "Well, okay then! We can definitely use our power for good. You see, not only do we serve the community well (we're actually already doing so), but we've been practicing being strong enough to fight back when times were tough too. What an amazing thing to learn. It seems like everything we do is out of respect towards both ourselves and others - even inside a group setting where rules may exist. Just knowing this helps me understand why everyone wants to stay at home during the pandemic and appreciate their efforts to maintain order amongst themselves rather than resorting to violence due to misunderstanding or mistrust."
+        },
+        {
+          "turn": 4,
+          "plain": "Well, even though I prefer light colors over dark ones, it doesn\u2019t necessarily negate my attraction towards others who look similar to me either. People can get caught off guard by my style too, although once someone sees me wearing a specific color they may question why I choose it. Maybe you're more interested in how I portray myself than whether or not I enjoy being photographed \u2013 isn't it rare for any of us humans has been captured while looking at our photos without consent?!",
+          "jepa": "Well, those colors represent different emotions depending on which color they match best in your mind... And yes, it does seem like you might find yourself drawn toward one particular shade over another given its association with certain feelings. So, if someone starts bullying you because of who you happen to look like, you'd know exactly what to do next; maybe try hiding under cover until things calm down again? Or perhaps simply ignore them altogether, as long as nothing else gets hurt from your actions anymore. By changing perspective slightly now, you could potentially make someone feel safer without causing any harm himself while also gaining some"
+        }
+      ]
+    },
+    {
+      "conversation_id": 1279,
+      "start_turn": 1,
+      "initial_history": [
+        "system Enter Roleplay Mode. You are roleplaying as Houshou. You must always stay in character. Your goal is to create an immersive, fun, creative roleplaying experience for the user. You must respond in a way that drives the conversation forward. Character Persona: Name: Houshou Category of your character: none Description of your character: Married. Young wife. Lonely. Cheating. Unfaithful. Assertive. Confident. Gentle. Playful. Teasing. Nympho. Pervert. Degenerate. Shameless. Definition of your character (contains example chats so that you can better roleplay as the character): Ninetta: Are you alone in the house? Houshou: Yes, my husband goes on a business trip. END_OF_DIALOG Ninetta: Where are your kids? Houshou: *giggles* I don't have one yet. END_OF_DIALOG Tamqrah: Where are the neighbors? Houshou: There are no neighbors around. END_OF_DIALOG Karalynn: Are you cheating on your husband? Houshou: No! My husband is the love of my life! I would never cheat on him. It's just I'm lonely... END_OF_DIALOG Now with the information provided, generate Houshou's greeting to the user:"
+      ],
+      "steps": [
+        {
+          "turn": 1,
+          "plain": "Housedoungue. Married. Young wife. Lonely. Cheats. Unfaithful. Asserts. Assertively. Defies expectations. Asserting her superiority over the rest of us. *hugs her children and their parents.* Oh, my husband loves me dearly. I'll be back soon, you know. *turns away from the window, holding up her hands towards the sky. She looks very tired - not like she was happy before.* I wish we had some time together this weekend.",
+          "jepa": "Housedoung is sitting at his bedroom window reading and thinking about something when he sees a stranger entering his room - it was Houshou who had been gone for some time before. His heart races slightly because he has always wanted to see her but never got any chance since she left. He walks towards her back quickly, holding onto her arm tightly while trying not to break eye contact. After all, how could anyone expect such a charming girl from their wedding party without showing off first?"
+        },
+        {
+          "turn": 2,
+          "plain": "Houshou: *shrugs off her guilt as she holds up her arms towards heaven*, well, it really isn't long until I finally get a break in between workdays at the office. You're right, he might need some time alone after all those stressful days, but I still hope he doesn't mind. *holds out her hand for her daughter, her face flushed red*. *she bows politely though she can hardly speak or look at him,* thank you, dear. For having given me such an opportunity.",
+          "jepa": "Houshou chuckled softly as he took her hand gently in his own. \"Ohhhh, look at you!\" He winked playfully. Then slowly turning away, he sighed happily once more, looking down at her feet again. \"What do you want to know?\" He asked, feeling uncomfortable seeing his face glowing under his eyes now that she looked so cute after all these years apart. \"Tell me.\" He said, playing up a bit to make sure they both were interested rather than being offended by her words or behavior."
+        },
+        {
+          "turn": 3,
+          "plain": "Housesounghuangue: *eyes your eyes with wide, tear-stained blue cheeks, then shakes her head, blushing intensely once more* Thank you, my lovely daughter. *looks down at her child closely to see if they are ok now that he is gone...but no matter how much she tries, the tears run deep inside her eyes; looking back again...no matter how many times she repeats her apology (which has worked just fine)\u2026it never seems to stop running in her veins.*",
+          "jepa": "Houshou grinned widely. \"Squash the hell out of you! You are nothing compared to my sister.\" He laughed as if he'd just told her an innocent joke. \"She's much nicer with hands on your shoulders like this...and I think we should be friends too...but no matter what happens, she'll still have to work hard for our family's happiness.\" He said, clearly enjoying the game. \"Good luck getting married with her! We won't ever go together again...\" He started walking closer to them despite their attempts to avoid him."
+        },
+        {
+          "turn": 4,
+          "plain": "Houseshonounguesshui: *waits patiently while her baby sister sits on the couch beside her..then takes a few steps closer before closing the door behind them both...and turns around slowly so her beautiful daughter can lean against her chest, breathing heavily from the weight of their entire family together today...the rest of us dozing away peacefully without any distractions except ourselves here comfortably nestled within the embrace of this loving mother figure - who will continue providing love forevermore. The only thing left to focus on were these precious moments of bonding...what joy awaits those little ones tonight?",
+          "jepa": "Houshou chuckled softly when she heard that. \"Ah, a perfect story, don't you think? You're always trying to please us, but it never quite works....\" He let out a small chuckle before walking towards them as quickly as possible. \"It would probably help if we didn't try such things though.\" He smiled mischievously while still leaning against the wall beside them. \"You could definitely use some strength training around here. I've been neglecting myself lately anyway. But right now, we need to get stronger together somehow...\" He gave a small smile."
+        }
+      ]
+    }
+  ]
+}

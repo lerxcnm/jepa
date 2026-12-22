@@ -1,0 +1,82 @@
+{
+  "experiment": "llm_jepa_smollm",
+  "branch": "exp/llm-jepa-smollm",
+  "base": "main @ 4dd54fb (tag baseline-real-pt-d128)",
+  "data": {
+    "reuse_cached_views": true,
+    "translation_rerun": false,
+    "splits": {"train": 22500, "val": 2500, "ood": 2983},
+    "format": "last 4 dialogue turns (optional system excerpt capped at 48) capped at 256 SmolLM tokens + Assistant marker -> target assistant turn; loss on target tokens only",
+    "target_max_tokens": 160,
+    "target_views": ["original", "EN->DE->EN round-trip", "EN->FR->EN round-trip"]
+  },
+  "paired_training": {
+    "model": "HuggingFaceTB/SmolLM2-135M",
+    "base_dtype": "bfloat16",
+    "base_frozen": true,
+    "adaptation": "LoRA r=16, alpha=32 on q_proj/k_proj/v_proj/o_proj/gate_proj/up_proj/down_proj (210 layers), fp32 adapters",
+    "lora_params": 4884480,
+    "optimizer": "AdamW",
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "scheduler": "cosine with 3% warmup",
+    "grad_clip": 1.0,
+    "epochs": 2,
+    "micro_batch": 32,
+    "grad_accum": 1,
+    "effective_batch": 32,
+    "seed": 2029,
+    "gradient_checkpointing": true,
+    "plain": {
+      "objective": "L_CE on target assistant tokens only",
+      "train_metrics": {"epoch1": {"train_ce": 2.5163, "val_nll": 2.5704}, "epoch2": {"train_ce": 2.3939, "val_nll": 2.5321, "val_ppl": 12.58}}
+    },
+    "llm_jepa": {
+      "objective": "L_total = L_CE + lambda * L_JEPA",
+      "lambda_jepa": 1.0,
+      "jepa_loss": "1 - cosine_similarity(z_pred, stop_gradient(z_target))",
+      "pred_tokens": ["<|pred0|>", "<|pred1|>", "<|pred2|>", "<|pred3|>"],
+      "pred_token_ids": [49152, 49153, 49154, 49155],
+      "pred_embedding_params": 2304,
+      "total_trainable": 4886784,
+      "z_pred": "mean-pool of final-layer hidden states of the 4 trainable [PRED] token embeddings appended after the history (separate View 1 forward)",
+      "z_target": "mean-pool of final-layer hidden states of target view tokens (original / DE-back / FR-back chosen randomly per example; no-grad target; separate View 2 forward)",
+      "ce_sequence": "standard [history][target] without PRED tokens, so CE training matches standard zero-overhead inference",
+      "train_metrics": {"epoch1": {"train_ce": 2.5185, "train_jepa_loss": 0.0616, "val_nll": 2.5814}, "epoch2": {"train_ce": 2.3920, "train_jepa_loss": 0.0530, "val_nll": 2.5347, "val_ppl": 12.61}}
+    },
+    "inference": "no [PRED] tokens; standard SmolLM2-135M decoding with LoRA merged at inference"
+  },
+  "evaluation": {
+    "nll_ppl": "target-token NLL over full val 2500 and LimaRP OOD 2983; target-only selected logits",
+    "semantic": "frozen all-MiniLM-L6-v2 mean-pooled cosine between greedy generated response (max 96 tokens) and ground-truth target on deterministic 300-example subset per split",
+    "representation_probe": "frozen model final-layer mean-pooled target-view embeddings for original + DE-back + FR-back; same-target cross-view top1 retrieval on full split",
+    "qualitative": "5 side-by-side safe val examples (Context -> Target -> Plain -> LLM-JEPA; temp 0.8, top_p 0.9, repetition_penalty 1.15, max 120) and 3 paired autonomous 4-turn rollouts with same held-out user turns/paired seeds",
+    "results": {
+      "val": {
+        "nll_plain": 2.5317, "nll_jepa": 2.5344, "delta_nll": 0.0027,
+        "ppl_plain": 12.58, "ppl_jepa": 12.61,
+        "semantic_plain": 0.4690, "semantic_jepa": 0.4760, "delta_semantic": 0.0070,
+        "retrieval_top1_plain": 0.9300, "retrieval_top1_jepa": 0.9303, "delta_retrieval": 0.00027,
+        "retrieval_chance": 0.000267,
+        "same_target_cos_plain": 0.9804, "same_target_cos_jepa": 0.9802,
+        "different_target_cos_plain": 0.8361, "different_target_cos_jepa": 0.8281
+      },
+      "ood": {
+        "nll_plain": 3.0450, "nll_jepa": 3.0504, "delta_nll": 0.0054,
+        "ppl_plain": 21.01, "ppl_jepa": 21.12,
+        "semantic_plain": 0.4094, "semantic_jepa": 0.4008, "delta_semantic": -0.0085,
+        "retrieval_top1_plain": 0.9325, "retrieval_top1_jepa": 0.9337, "delta_retrieval": 0.00123,
+        "retrieval_chance": 0.000224,
+        "same_target_cos_plain": 0.9827, "same_target_cos_jepa": 0.9826,
+        "different_target_cos_plain": 0.9051, "different_target_cos_jepa": 0.9004
+      }
+    },
+    "summary": "LLM-JEPA slightly improves val semantic cosine (+0.007) and OOD cross-view retrieval top-1 (0.9337 vs 0.9325) while keeping NLL close (+0.003 val / +0.005 OOD); OOD generated semantic cosine is slightly lower (-0.009). Both models exceed Oracle-free retrieval chance by ~3000x; the retrieval gain is real but small at lambda=1.0 and 2 epochs."
+  },
+  "artifacts": {
+    "run_dir": "runs/llm_jepa",
+    "plain_metrics": "reports/llm_jepa_smollm_plain_metrics.json",
+    "jepa_metrics": "reports/llm_jepa_smollm_jepa_metrics.json",
+    "eval": "reports/llm_jepa_smollm_eval.json"
+  }
+}

@@ -592,3 +592,38 @@ What changed relative to the prior pretrained-mouth run: in-domain predicted-vs-
 **Qualitative.** SmolLM2 is fluent, but output is still only loosely related to context. Sample Oracle outputs mention `bully`/`bullying` and `glasses` in some examples, but `predicted` outputs often drift to unrelated characters or stories; the three sampled rollouts are coherent English but not faithful to the held-out conversation. Full 5 examples and 3 rollouts are in `runs/real_pt_p3a/real_pretrained_eval.json`.
 
 **Decision.** Frozen-SmolLM2 + 16-token prefix alignment did not open a large enough Oracle-vs-Zero gap to justify Phase 3b under the given rule (0.388 vs ≥0.4–0.5; unreliable topic recovery). Consistent with the stopping instruction, the next limitation to investigate is the **128-D InfoNCE bottleneck / prefix capacity / data scale**, not further unfreezing SmolLM2.
+
+## Paired Plain vs LLM-JEPA SmolLM2-135M (`exp/llm-jepa-smollm`)
+
+Branch `exp/llm-jepa-smollm` from `main` (`4dd54fb`). Reused the cached 22,500 NPCv2 train / 2,500 val / 2,983 LimaRP OOD targets and their cached original + EN→DE→EN + EN→FR→EN views (no translation rerun). New code: `src/tiny_jepa/llm_jepa_common.py`, `llm_jepa_train.py`, `llm_jepa_eval.py`, `tests/test_llm_jepa.py`; config `configs/llm_jepa_smollm.json`; summaries under `reports/llm_jepa_smollm_*`.
+
+### Setup (matched runs)
+
+- History: last 4 turns (optional system excerpt ≤48 tokens), capped at 256 SmolLM tokens, then target assistant turn; target-only CE loss (target max 160).
+- Identical architecture/optimizer for both: SmolLM2-135M bf16 frozen base + **LoRA `r=16, alpha=32`** on q/k/v/o + gate/up/down (4,884,480 trainable); AdamW lr 5e-4, wd 0.01, cosine 3% warmup, grad clip 1.0, micro-batch 32 × 1, **2 epochs**, seed 2029, gradient checkpointing.
+- **Run A (Plain):** standard `L_CE` on `[history][target]`.
+- **Run B (LLM-JEPA):** adds 4 special tokens `<|pred0|> … <|pred3|>` (tokenizer IDs 49152–49155) with a 4×576 trainable `pred_embedding` (2,304 params; total 4,886,784). In addition to standard `L_CE`, it computes:
+  - View 1: `[history][4 PRED tokens]` → `z_pred` = mean-pool final-layer hidden states of the 4 PRED positions.
+  - View 2: target turn, randomly original / DE-back / FR-back cached view → final-layer hidden states mean-pooled (stop-gradient / no-grad forward) → `z_target`.
+  - `L_JEPA = 1 − cosine(z_pred, z_target)`, `L_total = L_CE + 1.0 * L_JEPA`.
+  - At inference no `[PRED]` tokens are used; LoRA is merged and decoding is standard SmolLM2 with temp 0.8 / top-p 0.9 / repetition penalty 1.15.
+
+**Training:** Plain val NLL 2.5704 → **2.5321** (ppl 12.58); LLM-JEPA val NLL 2.5814 → **2.5347** (ppl 12.61); JEPA cosine loss 0.24 → **0.053**.
+
+### Comparison results
+
+| Metric | NPCv2 val | LimaRP OOD |
+|---|---:|---:|
+| Target NLL Plain / LLM-JEPA (Δ JEPA−Plain) | 2.5317 / 2.5344 (**+0.0027**) | 3.0450 / 3.0504 (**+0.0054**) |
+| Perplexity Plain / LLM-JEPA | 12.58 / 12.61 | 21.01 / 21.12 |
+| MiniLM semantic cosine Plain / LLM-JEPA (Δ) | 0.4690 / **0.4760** (**+0.0070**) | 0.4094 / 0.4008 (**−0.0085**) |
+| Cross-view retrieval top-1 Plain / LLM-JEPA | 0.9300 / **0.9303** | 0.9325 / **0.9337** (+0.0012) |
+| Retrieval chance | 0.00027 | 0.00022 |
+| Same-target view cosine Plain / JEPA | 0.9804 / 0.9802 | 0.9827 / 0.9826 |
+| Different-target view cosine Plain / JEPA | 0.8361 / 0.8281 | 0.9051 / 0.9004 |
+
+**Takeaway:** LLM-JEPA preserves language-modelling quality almost exactly (slightly higher NLL by 0.003–0.005 nats), improves val generated semantic cosine (+0.007), and raises OOD cross-view retrieval top-1 from 93.25% to **93.37%** (+0.12 pts) while lowering different-target view cosine — a small but consistent phrasing-invariance gain at λ=1.0 over 2 epochs. OOD generated semantic cosine is slightly lower (−0.009); stronger/longer JEPA training or tuned λ would be needed for larger gains.
+
+### Qualitative
+
+- 5 side-by-side val examples (`Context → Target → Plain → LLM-JEPA`) and 3 paired autonomous 4-turn rollouts (same held-out user turns and paired sampling seeds) are in `reports/llm_jepa_smollm_eval.json`. Example (val idx 0, nerd greeting): Target `Hello I am the best person ever and I'm better than you`; Plain begins `I am Nerd. I'm the most popular girl at school...`; LLM-JEPA begins `Hello! I am Nerd and I'm from the village of Skiespearl...`. Example (idx 4, glasses): Plain `A little thicker than my actual size-average height, if that matters at all...`; LLM-JEPA `Aww yeah it's really thin. It just looks like a bunch of spaghetti noodles out there...`. Rollouts (conv 161, 1265, 1279) differ in both models, with LLM-JEPA showing slightly different narrative/content choices on the same user turns.

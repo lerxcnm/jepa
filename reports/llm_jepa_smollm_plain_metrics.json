@@ -1,0 +1,66 @@
+{
+  "run_tag": "plain",
+  "jepa": false,
+  "param_counts": {
+    "lora": 4884480,
+    "pred_embedding": 0,
+    "trainable": 4884480
+  },
+  "token_stats": {
+    "n_train": 22500,
+    "n_val": 2500,
+    "hist_mean": 211.95017777777778,
+    "hist_max": 256,
+    "target_mean": 76.82297777777778,
+    "target_max": 160,
+    "total_mean": 288.77315555555555,
+    "total_max": 416,
+    "tokenize_s": 31.725143432617188
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_ce": 2.5163360170342703,
+      "train_jepa_loss": null,
+      "val_nll": 2.5704124294074133,
+      "val_ppl": 13.071214282554292,
+      "val_tokens": 190428,
+      "epoch_time_s": 708.5587570667267,
+      "val_time_s": 24.63398289680481,
+      "opt_steps": 704
+    },
+    {
+      "epoch": 2,
+      "train_ce": 2.393893466585062,
+      "train_jepa_loss": null,
+      "val_nll": 2.532133426489626,
+      "val_ppl": 12.58031670822061,
+      "val_tokens": 190428,
+      "epoch_time_s": 657.5130350589752,
+      "val_time_s": 24.119171857833862,
+      "opt_steps": 1408
+    }
+  ],
+  "config": {
+    "run_tag": "plain",
+    "data_dir": "data/real",
+    "out": "runs/llm_jepa",
+    "device": "cuda",
+    "epochs": 2,
+    "micro_batch": 32,
+    "grad_accum": 1,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "lambda_jepa": 0.0,
+    "hist_turns": 4,
+    "hist_tokens": 256,
+    "target_max": 160,
+    "val_nll_batch": 16,
+    "val_limit": 0,
+    "log_every": 100,
+    "seed": 2029,
+    "max_steps": 0
+  }
+}
