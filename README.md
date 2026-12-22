@@ -670,3 +670,35 @@ All modes share identical raw sentence-beat histories. Predicted uses the frozen
 | Predicted beats Shuffled + Zero on BLEU/ROUGE-L/semantic | **yes** | **yes** (primary BLEU; BLEU-4 is ≤0.0002 noise) |
 
 Non-oracle BLEU is near zero (single-sentence latent prediction is hard), while ROUGE-L and semantic cosine show consistent predicted > shuffled/zero ordering on both val and OOD. Full 5 side-by-side examples and 3 autonomous 4-beat rollouts (policy-sampled `k`, T5 beam=4) are in `reports/lcm_sentence_ae_eval.json`. Example (val idx 1366): target `I grab your shirt again.* Listen, nerd!` → Oracle exact; Predicted `*I look at you I grin.* ...`; Zero is the same generic `*I stand up to the rage, barely helping me out.* Is this way of laughter?` for all contexts. Rollout codes: conv 20638 `[27,18,5,19]`, conv 9913 `[30,24,12,7]`, conv 18714 `[17,29,12,11]`.
+
+## Conditional Flow Matching Stage 2 over frozen LCM sentence latents (`exp/lcm-flow-matching`)
+
+Branch: `exp/lcm-flow-matching` from `exp/lcm-sentence-ae` (`945b017`). **Stage 1 is frozen** (60.77M T5-small 4×128 reconstructing sentence autoencoder, `runs/lcm_sentence_ae/ae_best.pt`; no retraining), and cached **standardized 8-beat sentence latents** (`data/lcm_sentence/latents`) are reused. The old LCM Stage 2 L1-regression + K=32 VQ-IDM + policy pipeline is removed from this branch's pipeline; its stale `reports/lcm_sentence_ae_{stage2,policy}_metrics.json` files were deleted. New code: `src/tiny_jepa/lcm_flow.py`, `lcm_train_flow.py`, `lcm_eval_flow.py`, `tests/test_lcm_flow.py`; config `configs/lcm_flow_matching.json`; summaries `reports/lcm_flow_matching_*`.
+
+### CFM predictor (5,235,968 params)
+
+- **Context encoder:** 4-layer causal Transformer over the 8-beat latent history (512-d beat projection, beat position embeddings, user/assistant role embeddings, left-padding mask); 3,293,440 params.
+- **Velocity network:** 2 cross-attention blocks over context, `z_tau` projection + sinusoidal `tau` embedding MLP, learned null context token; 1,942,528 params; outputs 512-d velocity.
+- **Flow matching:** `z_tau=(1-τ)eps+τ z_{t+1}`, `τ~U(0,1)`, `eps~N(0,I)`, target `u=z_{t+1}-eps`, MSE loss. **CFG dropout 10%** replaces context with the learned null token during training.
+- **Training:** 30k train beats, 80 epochs, batch 512, lr 3e-4, cosine schedule, seed 2040. Val flow MSE improved **2.0358 → 1.4968** (best epoch 74).
+- **Sampling:** **16-step Heun ODE** from τ=0→1, standardized latents inverse-transformed and decoded by the frozen T5-small decoder (greedy, max 40 tokens). Evaluated CFG scales 1.0 and 1.5 (2.0 supported).
+
+### Evaluation: NPCv2 val (n=2500) and LimaRP OOD (n=3000)
+
+| Mode | Val BLEU-1 | Val BLEU-4 | Val ROUGE-L | Val semantic | Val SmolLM PPL | OOD BLEU-1 | OOD BLEU-4 | OOD ROUGE-L | OOD semantic | OOD SmolLM PPL |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Oracle | 0.8444 | 0.5628 | 0.8887 | 0.9329 | 74.1 | 0.7983 | 0.4402 | 0.8459 | 0.9185 | 86.1 |
+| CFM cfg=1.0 | 0.0738 | 0.0000 | 0.0732 | 0.1697 | 323.0 | 0.0824 | 0.0000 | 0.0746 | 0.1645 | 314.5 |
+| **CFM cfg=1.5** | **0.0761** | 0.0000 | **0.0750** | **0.1803** | 310.0 | **0.0869** | 0.0000 | **0.0792** | **0.1818** | 296.7 |
+| Shuffled-history cfg=1.0 | 0.0663 | 0.0000 | 0.0663 | 0.1405 | 305.2 | 0.0768 | 0.0000 | 0.0695 | 0.1518 | 290.8 |
+| Shuffled-history cfg=1.5 | 0.0644 | 0.0000 | 0.0642 | 0.1380 | 298.6 | 0.0816 | 0.0000 | 0.0735 | 0.1648 | 289.9 |
+| Unconditional / zero-context | 0.0689 | 0.0000 | 0.0674 | 0.1431 | 301.6 | 0.0701 | 0.0000 | 0.0630 | 0.1251 | 283.6 |
+
+- **CFM cfg=1.5 beats both controls** (shuffled-history at cfg 1.0 and 1.5, and unconditional/zero-context) on **BLEU-1, ROUGE-L, and semantic cosine on both val and OOD**. CFM cfg=1.0 also beats all controls on BLEU-1/ROUGE-L/semantic except OOD semantic vs shuffled cfg=1.5 (−0.0003).
+- **BLEU note:** BLEU-4 is exactly 0 for every sampled CFM mode (no 4-gram matches with targets), and the floor-smoothed corpus BLEU in the JSON is near-zero noise (OOD cfg=1.5 is not above controls there). BLEU-1 has clear, consistent control ordering and is the informative BLEU measure; all metrics are in `reports/lcm_flow_matching_eval.json`.
+- **On-manifold sharpness / fluency:** CFM cfg=1.5 standardized latent norm mean/std = 24.6/2.1 val and 24.49/1.89 OOD vs real **22.32/3.01** and **21.85/2.51** (mean norm 1.10–1.12× real; norm std 0.70–0.75× real; per-dim std 1.10–1.13× real; 84–86% of samples within ±20% of real mean norm; cosine to target 0.046 vs shuffled 0.004/0.034 and unconditional ≈0). **No collapse to zero/mean**, but sampled latents sit slightly outward with narrower radial spread. Frozen SmolLM2-135M perplexity on a 200-example subset is 296.7–323.0 for CFM vs **74.1/86.1 Oracle** and 283.6–305.2 for controls: semantically above controls, but still substantially less fluent/grammatical than Oracle; rollouts are readable but error-prone.
+- **Solver:** Heun 16 steps; `--solver euler`/`--steps` supported.
+
+### Qualitative outputs
+
+The same 5 val examples as the prior branch (indices `556, 1139, 1306, 1366, 1477`) were printed side-by-side as **History → Target → Oracle → CFM Predicted (cfg=1.5)** and saved in `reports/lcm_flow_matching_eval.json` (`examples_val`). Example: val idx 556 target `Tanya Blake, one of the most popular girls in school, and number #1 bully.` → Oracle `Tanya Tanya, one of the most popular girls in school, and number #1 bully.`; CFM predicted `"You could't be heard loudly," one of my first-invoices mixed with her grub and about a small karda.*`. The 3 autonomous 4-beat re-encoded rollouts (generated beat re-encoded through the frozen AE before the next CFM step, CFG 1.5, beam=4 decoder) are in `eval.json` under `rollouts` (conversations 20638, 9913, 18714; 4 beats each).

@@ -1,0 +1,96 @@
+{
+  "experiment": "lcm_flow_matching",
+  "branch": "exp/lcm-flow-matching",
+  "base": "exp/lcm-sentence-ae @ 945b017",
+  "frozen_stage1": {
+    "checkpoint": "runs/lcm_sentence_ae/ae_best.pt",
+    "params": 60771328,
+    "retrained": false,
+    "latent": "T5-small encoder -> 4x128 slot bottleneck (512-d) -> T5-small decoder",
+    "latents": "data/lcm_sentence/latents (standardized with train target mean/std; inverse applied before decoding)"
+  },
+  "replacement": {
+    "removed_stage2": ["L1 latent regression", "K=32 VQ-IDM", "policy"],
+    "new_stage2": "conditional flow matching latent predictor with 10% CFG context dropout"
+  },
+  "cfm_model": {
+    "params": 5235968,
+    "context_encoder_params": 3293440,
+    "velocity_params": 1942528,
+    "context": "4-layer causal Transformer over left-padded 8-beat latent history (512-d beat projection, beat position embeddings, role embeddings)",
+    "velocity": "2 cross-attention blocks over context; z_proj + sinusoidal time embedding MLP; learned null context token; output velocity 512-d",
+    "history": 8,
+    "latent_dim": 512,
+    "d_model": 256,
+    "ctx_layers": 4,
+    "vel_layers": 2,
+    "n_heads": 4,
+    "ff_mult": 4,
+    "time_dim": 128,
+    "dropout": 0.1,
+    "cfg_dropout": 0.1,
+    "objective": "MSE ||v_theta(z_tau, tau, context) - (z_{t+1} - eps)||^2, z_tau=(1-tau)eps + tau*z_{t+1}, eps~N(0,I), tau~Uniform(0,1)"
+  },
+  "cfm_training": {
+    "data": "30,000 NPCv2 train target beats with 8-beat standardized histories",
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "scheduler": "cosine with 5% warmup",
+    "grad_clip": 1.0,
+    "seed": 2040,
+    "best_epoch": 74,
+    "best_val_flow_mse": 1.4968,
+    "initial_val_flow_mse": 2.0358
+  },
+  "sampling": {
+    "solver": "heun",
+    "steps": 16,
+    "cfg_scales_evaluated": [1.0, 1.5],
+    "cfg_2_0_supported": true,
+    "seed": 99,
+    "shuffled_history": "history latents/roles/valid masks permuted across examples; same target and same initial eps",
+    "unconditional_zero_context": "learned null context via CFG dropout path (no history context)",
+    "decoder": "frozen Stage 1 T5-small decoder, greedy num_beams=1, max_new_tokens=40",
+    "rollout_decoder_beams": 4
+  },
+  "evaluation": {
+    "val": {
+      "n": 2500,
+      "oracle": {"bleu1": 0.8444, "bleu": 0.6858, "bleu4": 0.5628, "rouge_l_f1": 0.8887, "semantic_cosine": 0.9329, "smollm_ppl_proxy": 74.09},
+      "cfm_cfg1.0": {"bleu1": 0.0738, "bleu": 0.00000738, "bleu4": 0.0, "rouge_l_f1": 0.0732, "semantic_cosine": 0.1697, "smollm_ppl_proxy": 323.05},
+      "cfm_cfg1.5": {"bleu1": 0.0761, "bleu": 0.00001100, "bleu4": 0.0, "rouge_l_f1": 0.0750, "semantic_cosine": 0.1803, "smollm_ppl_proxy": 309.99},
+      "shuffled_history_cfg1.0": {"bleu1": 0.0663, "bleu": 0.00000832, "bleu4": 0.0, "rouge_l_f1": 0.0663, "semantic_cosine": 0.1405, "smollm_ppl_proxy": 305.17},
+      "shuffled_history_cfg1.5": {"bleu1": 0.0644, "bleu": 0.0000000895, "bleu4": 0.0, "rouge_l_f1": 0.0642, "semantic_cosine": 0.1380, "smollm_ppl_proxy": 298.58},
+      "unconditional_zero_context": {"bleu1": 0.0689, "bleu": 0.00000728, "bleu4": 0.0, "rouge_l_f1": 0.0674, "semantic_cosine": 0.1431, "smollm_ppl_proxy": 301.57}
+    },
+    "ood": {
+      "n": 3000,
+      "oracle": {"bleu1": 0.7983, "bleu": 0.5873, "bleu4": 0.4402, "rouge_l_f1": 0.8459, "semantic_cosine": 0.9185, "smollm_ppl_proxy": 86.08},
+      "cfm_cfg1.0": {"bleu1": 0.0824, "bleu": 0.001094, "bleu4": 0.0000412, "rouge_l_f1": 0.0746, "semantic_cosine": 0.1645, "smollm_ppl_proxy": 314.54},
+      "cfm_cfg1.5": {"bleu1": 0.0869, "bleu": 0.0000129, "bleu4": 0.0, "rouge_l_f1": 0.0792, "semantic_cosine": 0.1818, "smollm_ppl_proxy": 296.74},
+      "shuffled_history_cfg1.0": {"bleu1": 0.0768, "bleu": 0.000736, "bleu4": 0.0000205, "rouge_l_f1": 0.0695, "semantic_cosine": 0.1518, "smollm_ppl_proxy": 290.84},
+      "shuffled_history_cfg1.5": {"bleu1": 0.0816, "bleu": 0.000695, "bleu4": 0.0000202, "rouge_l_f1": 0.0735, "semantic_cosine": 0.1648, "smollm_ppl_proxy": 289.89},
+      "unconditional_zero_context": {"bleu1": 0.0701, "bleu": 0.000532, "bleu4": 0.0000223, "rouge_l_f1": 0.0630, "semantic_cosine": 0.1251, "smollm_ppl_proxy": 283.58}
+    },
+    "control_ordering": "CFM cfg1.5 beats shuffled-history (cfg1.0/1.5) and unconditional on BLEU-1, ROUGE-L and semantic cosine on both splits; cfg1.0 beats all controls on BLEU-1/ROUGE/semantic except OOD semantic vs shuffled cfg1.5 by 0.0003. Standard corpus BLEU-4 is ~0 for all CFM modes (no 4-gram matches); BLEU-1 is the informative BLEU variant and is reported alongside BLEU-4."
+  },
+  "on_manifold_sharpness": {
+    "real_standardized_norm_mean_std": {"val": [22.317, 3.007], "ood": [21.846, 2.513]},
+    "cfm_cfg1.5_norm_mean_std": {"val": [24.6, 2.1], "ood": [24.49, 1.89]},
+    "cfm_cfg1.5_norm_mean_ratio": {"val": 1.102, "ood": 1.121},
+    "cfm_cfg1.5_norm_std_ratio": {"val": 0.699, "ood": 0.751},
+    "cfm_cfg1.5_per_dim_std_ratio": {"val": 1.096, "ood": 1.128},
+    "cfm_cfg1.5_within_20pct_frac": {"val": 0.86, "ood": 0.84},
+    "cfm_cfg1.5_cosine_to_target": {"val": 0.0462, "ood": 0.0463},
+    "fluency_proxy": "frozen SmolLM2-135M token perplexity on 200-sample subset: oracle 74/86, CFM 297-323, shuffled 290-305, unconditional 284-302; generated CFM text is substantially less fluent than oracle and grammar errors remain, but latent norms do not collapse (mean norm ~1.08-1.12x real; per-dim std ~1.08-1.13x real; radial spread narrower at ~0.55-0.75x)."
+  },
+  "artifacts": {
+    "run_dir": "runs/lcm_flow_matching",
+    "checkpoint": "runs/lcm_flow_matching/cfm_best.pt",
+    "flow_metrics": "reports/lcm_flow_matching_flow_metrics.json",
+    "eval": "reports/lcm_flow_matching_eval.json",
+    "previous_stage1_gate": "reports/lcm_sentence_ae_gate1_eval.json"
+  }
+}

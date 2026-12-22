@@ -1,0 +1,981 @@
+{
+  "meta": {
+    "ae": "runs/lcm_sentence_ae/ae_best.pt",
+    "ae_config": {
+      "n_slots": 4,
+      "slot_dim": 128,
+      "latent_dim": 512,
+      "max_length": 48,
+      "data_dir": "data/lcm_sentence"
+    },
+    "cfm": "runs/lcm_flow_matching/cfm_best.pt",
+    "cfm_config": {
+      "latent_dim": 512,
+      "history": 8,
+      "d_model": 256,
+      "ctx_layers": 4,
+      "vel_layers": 2,
+      "n_heads": 4,
+      "ff_mult": 4,
+      "dropout": 0.1,
+      "time_dim": 128,
+      "cfg_dropout": 0.1,
+      "solver": "heun",
+      "steps": 16
+    },
+    "cfm_params": 5235968,
+    "solver": "heun",
+    "steps": 16,
+    "eval_seed": 99,
+    "decode_beams": 1,
+    "max_new_tokens": 40,
+    "fluency_samples": 200,
+    "best_cfg_by_val_semantic": 1.5,
+    "primary_bleu": "bleu1 (unigram BLEU; BLEU-4 is ~0 for all CFM modes)"
+  },
+  "splits": {
+    "val": {
+      "n": 2500,
+      "decoding": {
+        "oracle": {
+          "bleu": 0.6858428463663727,
+          "bleu1": 0.8443825213583611,
+          "bleu2": 0.7280655215863121,
+          "bleu3": 0.6395386673415525,
+          "bleu4": 0.562758346581876,
+          "rouge_l_f1": 0.8886792319638064,
+          "semantic_cosine_mean": 0.9328575134277344,
+          "semantic_cosine_median": 0.9862596988677979,
+          "content_word_recall": 0.8933744109811756,
+          "unigram_recall": 0.9253063318335195,
+          "exact_match": 0.4692,
+          "proper_noun_recall": 0.5630252100840336,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 1.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 1.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 1.0,
+          "smollm_token_nll": 4.3053035177545755,
+          "smollm_perplexity": 74.09170018689137,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.045,
+          "mean_words": 12.82,
+          "tokens_scored": 3210
+        },
+        "cfm_cfg1.0": {
+          "bleu": 7.383918290584082e-06,
+          "bleu1": 0.07375828350637857,
+          "bleu2": 0.0016656399023433043,
+          "bleu3": 2.4196670538133953e-05,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.07319834251317506,
+          "semantic_cosine_mean": 0.16972976922988892,
+          "semantic_cosine_median": 0.15415214002132416,
+          "content_word_recall": 0.013342201132201132,
+          "unigram_recall": 0.12255519218124022,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.013445378151260505,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.777795214479201,
+          "smollm_perplexity": 323.04615717351356,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.02,
+          "mean_words": 18.345,
+          "tokens_scored": 4554
+        },
+        "cfm_cfg1.5": {
+          "bleu": 1.0997465055901042e-05,
+          "bleu1": 0.07609536082474226,
+          "bleu2": 0.001997276441216523,
+          "bleu3": 9.62440749741344e-05,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.07499919338441334,
+          "semantic_cosine_mean": 0.18028287589550018,
+          "semantic_cosine_median": 0.16357427835464478,
+          "content_word_recall": 0.013373898323898325,
+          "unigram_recall": 0.12551693559119823,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.010084033613445379,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.736553921942861,
+          "smollm_perplexity": 309.99430363607456,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.01,
+          "mean_words": 18.385,
+          "tokens_scored": 4605
+        },
+        "shuffled_history_cfg1.0": {
+          "bleu": 8.317864827619193e-06,
+          "bleu1": 0.06628279504719023,
+          "bleu2": 0.0014875503478579276,
+          "bleu3": 4.854840275754928e-05,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.06632100853732413,
+          "semantic_cosine_mean": 0.1404958814382553,
+          "semantic_cosine_median": 0.1287299394607544,
+          "content_word_recall": 0.009746919746919746,
+          "unigram_recall": 0.11136346452497065,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.009243697478991597,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.7208604278769455,
+          "smollm_perplexity": 305.16738455088216,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.005,
+          "mean_words": 18.16,
+          "tokens_scored": 4466
+        },
+        "shuffled_history_cfg1.5": {
+          "bleu": 8.952982543973066e-08,
+          "bleu1": 0.06435335294496575,
+          "bleu2": 0.0009983889632638242,
+          "bleu3": 1e-12,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.06417207145528568,
+          "semantic_cosine_mean": 0.1380346566438675,
+          "semantic_cosine_median": 0.12549999356269836,
+          "content_word_recall": 0.009322827172827172,
+          "unigram_recall": 0.10808456542193491,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.008403361344537815,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.699033701259459,
+          "smollm_perplexity": 298.5787452602007,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.015,
+          "mean_words": 17.975,
+          "tokens_scored": 4460
+        },
+        "unconditional_zero_context": {
+          "bleu": 7.282032034055887e-06,
+          "bleu1": 0.06889900643685379,
+          "bleu2": 0.0016157008102264357,
+          "bleu3": 2.526017985248055e-05,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.06739064444187473,
+          "semantic_cosine_mean": 0.1431315541267395,
+          "semantic_cosine_median": 0.12964531779289246,
+          "content_word_recall": 0.010079728767964062,
+          "unigram_recall": 0.111450371649718,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.009243697478991597,
+          "proper_noun_count": 1190,
+          "keyword_nerd_count": 3,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 2,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 6,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.7089974382798445,
+          "smollm_perplexity": 301.56857556445453,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.005,
+          "mean_words": 18.07,
+          "tokens_scored": 4448
+        }
+      },
+      "latent_stats": {
+        "oracle": {
+          "norm_mean": 22.31672477722168,
+          "norm_std": 3.007446527481079,
+          "real_norm_mean": 22.31672477722168,
+          "real_norm_std": 3.007446527481079,
+          "norm_mean_ratio": 1.0,
+          "norm_std_ratio": 1.0,
+          "per_dim_std_mean": 0.9938687086105347,
+          "real_per_dim_std_mean": 0.9938687086105347,
+          "dim_mean_abs": 0.039948705583810806,
+          "norm_within_20pct_frac": 0.8659999966621399,
+          "cosine_to_target": 1.0,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 16.971878051757812,
+          "raw_norm_std": 0.08296066522598267,
+          "raw_real_norm_mean": 16.971878051757812,
+          "raw_real_norm_std": 0.08296066522598267,
+          "raw_norm_mean_ratio": 1.0
+        },
+        "cfm_cfg1.0": {
+          "norm_mean": 24.200241088867188,
+          "norm_std": 1.8023964166641235,
+          "real_norm_mean": 22.31672477722168,
+          "real_norm_std": 3.007446527481079,
+          "norm_mean_ratio": 1.0843993425369263,
+          "norm_std_ratio": 0.5993112325668335,
+          "per_dim_std_mean": 1.0712507963180542,
+          "real_per_dim_std_mean": 0.9938687086105347,
+          "dim_mean_abs": 0.042228881269693375,
+          "norm_within_20pct_frac": 0.9075999855995178,
+          "cosine_to_target": 0.0318119153380394,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.13705062866211,
+          "raw_norm_std": 0.14016392827033997,
+          "raw_real_norm_mean": 16.971878051757812,
+          "raw_real_norm_std": 0.08296066522598267,
+          "raw_norm_mean_ratio": 1.0097321271896362
+        },
+        "cfm_cfg1.5": {
+          "norm_mean": 24.602853775024414,
+          "norm_std": 2.1031084060668945,
+          "real_norm_mean": 22.31672477722168,
+          "real_norm_std": 3.007446527481079,
+          "norm_mean_ratio": 1.1024401187896729,
+          "norm_std_ratio": 0.6993003487586975,
+          "per_dim_std_mean": 1.0891504287719727,
+          "real_per_dim_std_mean": 0.9938687086105347,
+          "dim_mean_abs": 0.05542054772377014,
+          "norm_within_20pct_frac": 0.8551999926567078,
+          "cosine_to_target": 0.04624166712164879,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.18699836730957,
+          "raw_norm_std": 0.15989728271961212,
+          "raw_real_norm_mean": 16.971878051757812,
+          "raw_real_norm_std": 0.08296066522598267,
+          "raw_norm_mean_ratio": 1.0126750469207764
+        },
+        "shuffled_history_cfg1.0": {
+          "norm_mean": 24.198381423950195,
+          "norm_std": 1.7698887586593628,
+          "real_norm_mean": 22.31672477722168,
+          "real_norm_std": 3.007446527481079,
+          "norm_mean_ratio": 1.0843160152435303,
+          "norm_std_ratio": 0.5885021686553955,
+          "per_dim_std_mean": 1.0710810422897339,
+          "real_per_dim_std_mean": 0.9938687086105347,
+          "dim_mean_abs": 0.0420062318444252,
+          "norm_within_20pct_frac": 0.906000018119812,
+          "cosine_to_target": 0.002647980349138379,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.13724136352539,
+          "raw_norm_std": 0.1408226191997528,
+          "raw_real_norm_mean": 16.971878051757812,
+          "raw_real_norm_std": 0.08296066522598267,
+          "raw_norm_mean_ratio": 1.009743332862854
+        },
+        "shuffled_history_cfg1.5": {
+          "norm_mean": 24.60579490661621,
+          "norm_std": 2.0513761043548584,
+          "real_norm_mean": 22.31672477722168,
+          "real_norm_std": 3.007446527481079,
+          "norm_mean_ratio": 1.102571964263916,
+          "norm_std_ratio": 0.682098925113678,
+          "per_dim_std_mean": 1.0891140699386597,
+          "real_per_dim_std_mean": 0.9938687086105347,
+          "dim_mean_abs": 0.05521034821867943,
+          "norm_within_20pct_frac": 0.8564000129699707,
+          "cosine_to_target": 0.0038677940610796213,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.18758201599121,
+          "raw_norm_std": 0.15988625586032867,
+          "raw_real_norm_mean": 16.971878051757812,
+          "raw_real_norm_std": 0.08296066522598267,
+          "raw_norm_mean_ratio": 1.0127094984054565
+        },
+        "unconditional_zero_context": {
+          "norm_mean": 24.177947998046875,
+          "norm_std": 1.6423635482788086,
+          "real_norm_mean": 22.31672477722168,
+          "real_norm_std": 3.007446527481079,
+          "norm_mean_ratio": 1.0834003686904907,
+          "norm_std_ratio": 0.5460990071296692,
+          "per_dim_std_mean": 1.0701435804367065,
+          "real_per_dim_std_mean": 0.9938687086105347,
+          "dim_mean_abs": 0.0337039977312088,
+          "norm_within_20pct_frac": 0.9259999990463257,
+          "cosine_to_target": -0.0007647481979802251,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.10195541381836,
+          "raw_norm_std": 0.13143347203731537,
+          "raw_real_norm_mean": 16.971878051757812,
+          "raw_real_norm_std": 0.08296066522598267,
+          "raw_norm_mean_ratio": 1.0076643228530884
+        }
+      },
+      "real_latent_stats": {
+        "norm_mean": 22.31672477722168,
+        "norm_std": 3.007446527481079,
+        "real_norm_mean": 22.31672477722168,
+        "real_norm_std": 3.007446527481079,
+        "norm_mean_ratio": 1.0,
+        "norm_std_ratio": 1.0,
+        "per_dim_std_mean": 0.9938687086105347,
+        "real_per_dim_std_mean": 0.9938687086105347,
+        "dim_mean_abs": 0.039948705583810806,
+        "norm_within_20pct_frac": 0.8659999966621399,
+        "cosine_to_target": 1.0,
+        "finite": true,
+        "empty_fraction": 0.0,
+        "raw_norm_mean": 16.971878051757812,
+        "raw_norm_std": 0.08296066522598267,
+        "raw_real_norm_mean": 16.971878051757812,
+        "raw_real_norm_std": 0.08296066522598267,
+        "raw_norm_mean_ratio": 1.0
+      }
+    },
+    "ood": {
+      "n": 3000,
+      "decoding": {
+        "oracle": {
+          "bleu": 0.5872503235166724,
+          "bleu1": 0.7983232798282385,
+          "bleu2": 0.6398431543404858,
+          "bleu3": 0.5288660995222002,
+          "bleu4": 0.4402455832602431,
+          "rouge_l_f1": 0.8459045432106945,
+          "semantic_cosine_mean": 0.9184673428535461,
+          "semantic_cosine_median": 0.9636929631233215,
+          "content_word_recall": 0.8692761917162072,
+          "unigram_recall": 0.9105238863789975,
+          "exact_match": 0.295,
+          "proper_noun_recall": 0.5771725032425421,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 1.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 4.45521972915836,
+          "smollm_perplexity": 86.07506196832178,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.08,
+          "mean_words": 15.95,
+          "tokens_scored": 3762
+        },
+        "cfm_cfg1.0": {
+          "bleu": 0.0010939909656394215,
+          "bleu1": 0.08241996838686144,
+          "bleu2": 0.0024188671638782503,
+          "bleu3": 0.00017450991798033855,
+          "bleu4": 4.117090040759191e-05,
+          "rouge_l_f1": 0.07456551173432904,
+          "semantic_cosine_mean": 0.16453535854816437,
+          "semantic_cosine_median": 0.15887610614299774,
+          "content_word_recall": 0.007602554852554853,
+          "unigram_recall": 0.12139706357719246,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.0025940337224383916,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.751126338012015,
+          "smollm_perplexity": 314.5447445412386,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.0,
+          "mean_words": 18.975,
+          "tokens_scored": 4666
+        },
+        "cfm_cfg1.5": {
+          "bleu": 1.2918571941821913e-05,
+          "bleu1": 0.08685390205800449,
+          "bleu2": 0.002826880412223574,
+          "bleu3": 0.00011343870528624367,
+          "bleu4": 1e-12,
+          "rouge_l_f1": 0.0791527071928557,
+          "semantic_cosine_mean": 0.18181933462619781,
+          "semantic_cosine_median": 0.17550548911094666,
+          "content_word_recall": 0.007851257538757539,
+          "unigram_recall": 0.13050482658680565,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.0025940337224383916,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.692853626285928,
+          "smollm_perplexity": 296.7391963589242,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.01,
+          "mean_words": 19.785,
+          "tokens_scored": 4836
+        },
+        "shuffled_history_cfg1.0": {
+          "bleu": 0.0007359120277800541,
+          "bleu1": 0.07676298171979604,
+          "bleu2": 0.0019210362618463904,
+          "bleu3": 9.678855572117152e-05,
+          "bleu4": 2.0549071181982576e-05,
+          "rouge_l_f1": 0.06947517638882102,
+          "semantic_cosine_mean": 0.1517719328403473,
+          "semantic_cosine_median": 0.14546582102775574,
+          "content_word_recall": 0.007007908295408295,
+          "unigram_recall": 0.11216879130908576,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.0012970168612191958,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.672770191228654,
+          "smollm_perplexity": 290.83909939986114,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.01,
+          "mean_words": 18.62,
+          "tokens_scored": 4553
+        },
+        "shuffled_history_cfg1.5": {
+          "bleu": 0.000694770266099307,
+          "bleu1": 0.0816166305405267,
+          "bleu2": 0.0024824162184526274,
+          "bleu3": 5.704181164793794e-05,
+          "bleu4": 2.0161290322580645e-05,
+          "rouge_l_f1": 0.07347315023386423,
+          "semantic_cosine_mean": 0.16481153666973114,
+          "semantic_cosine_median": 0.15778520703315735,
+          "content_word_recall": 0.007359207921707921,
+          "unigram_recall": 0.12105875554222977,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.0012970168612191958,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.669517351554108,
+          "smollm_perplexity": 289.8945834507245,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.01,
+          "mean_words": 19.15,
+          "tokens_scored": 4655
+        },
+        "unconditional_zero_context": {
+          "bleu": 0.0005316147238619015,
+          "bleu1": 0.07011968480523342,
+          "bleu2": 0.0012202802708234923,
+          "bleu3": 4.183137771642509e-05,
+          "bleu4": 2.2314455304146026e-05,
+          "rouge_l_f1": 0.06296788986411032,
+          "semantic_cosine_mean": 0.12514232099056244,
+          "semantic_cosine_median": 0.11981230974197388,
+          "content_word_recall": 0.006753060828060828,
+          "unigram_recall": 0.09672827231520964,
+          "exact_match": 0.0,
+          "proper_noun_recall": 0.0,
+          "proper_noun_count": 771,
+          "keyword_nerd_count": 0,
+          "keyword_nerd_recall": 0.0,
+          "keyword_glasses_count": 6,
+          "keyword_glasses_recall": 0.0,
+          "keyword_bully_count": 0,
+          "keyword_bully_recall": 0.0,
+          "smollm_token_nll": 5.647490480662165,
+          "smollm_perplexity": 283.5789253338699,
+          "empty_fraction": 0.0,
+          "repeat3_fraction": 0.01,
+          "mean_words": 17.46,
+          "tokens_scored": 4322
+        }
+      },
+      "latent_stats": {
+        "oracle": {
+          "norm_mean": 21.846017837524414,
+          "norm_std": 2.5130786895751953,
+          "real_norm_mean": 21.846017837524414,
+          "real_norm_std": 2.5130786895751953,
+          "norm_mean_ratio": 1.0,
+          "norm_std_ratio": 1.0,
+          "per_dim_std_mean": 0.9488360285758972,
+          "real_per_dim_std_mean": 0.9488360285758972,
+          "dim_mean_abs": 0.17003752291202545,
+          "norm_within_20pct_frac": 0.9303333163261414,
+          "cosine_to_target": 1.0,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 16.966440200805664,
+          "raw_norm_std": 0.07425500452518463,
+          "raw_real_norm_mean": 16.966440200805664,
+          "raw_real_norm_std": 0.07425500452518463,
+          "raw_norm_mean_ratio": 1.0
+        },
+        "cfm_cfg1.0": {
+          "norm_mean": 24.066843032836914,
+          "norm_std": 1.6286046504974365,
+          "real_norm_mean": 21.846017837524414,
+          "real_norm_std": 2.5130786895751953,
+          "norm_mean_ratio": 1.1016581058502197,
+          "norm_std_ratio": 0.6480516195297241,
+          "per_dim_std_mean": 1.0590331554412842,
+          "real_per_dim_std_mean": 0.9488360285758972,
+          "dim_mean_abs": 0.09952862560749054,
+          "norm_within_20pct_frac": 0.9003333449363708,
+          "cosine_to_target": 0.0321829728782177,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.138336181640625,
+          "raw_norm_std": 0.1354285478591919,
+          "raw_real_norm_mean": 16.966440200805664,
+          "raw_real_norm_std": 0.07425500452518463,
+          "raw_norm_mean_ratio": 1.0101314783096313
+        },
+        "cfm_cfg1.5": {
+          "norm_mean": 24.485151290893555,
+          "norm_std": 1.8868175745010376,
+          "real_norm_mean": 21.846017837524414,
+          "real_norm_std": 2.5130786895751953,
+          "norm_mean_ratio": 1.120806097984314,
+          "norm_std_ratio": 0.7507992386817932,
+          "per_dim_std_mean": 1.070434808731079,
+          "real_per_dim_std_mean": 0.9488360285758972,
+          "dim_mean_abs": 0.14589914679527283,
+          "norm_within_20pct_frac": 0.8383333086967468,
+          "cosine_to_target": 0.046263687312603,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.190902709960938,
+          "raw_norm_std": 0.14918331801891327,
+          "raw_real_norm_mean": 16.966440200805664,
+          "raw_real_norm_std": 0.07425500452518463,
+          "raw_norm_mean_ratio": 1.0132298469543457
+        },
+        "shuffled_history_cfg1.0": {
+          "norm_mean": 24.058259963989258,
+          "norm_std": 1.6515247821807861,
+          "real_norm_mean": 21.846017837524414,
+          "real_norm_std": 2.5130786895751953,
+          "norm_mean_ratio": 1.1012651920318604,
+          "norm_std_ratio": 0.657171905040741,
+          "per_dim_std_mean": 1.0586950778961182,
+          "real_per_dim_std_mean": 0.9488360285758972,
+          "dim_mean_abs": 0.09970090538263321,
+          "norm_within_20pct_frac": 0.8999999761581421,
+          "cosine_to_target": 0.02368973195552826,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.13752555847168,
+          "raw_norm_std": 0.13379351794719696,
+          "raw_real_norm_mean": 16.966440200805664,
+          "raw_real_norm_std": 0.07425500452518463,
+          "raw_norm_mean_ratio": 1.010083794593811
+        },
+        "shuffled_history_cfg1.5": {
+          "norm_mean": 24.470388412475586,
+          "norm_std": 1.9169164896011353,
+          "real_norm_mean": 21.846017837524414,
+          "real_norm_std": 2.5130786895751953,
+          "norm_mean_ratio": 1.1201304197311401,
+          "norm_std_ratio": 0.7627761363983154,
+          "per_dim_std_mean": 1.069832682609558,
+          "real_per_dim_std_mean": 0.9488360285758972,
+          "dim_mean_abs": 0.14607703685760498,
+          "norm_within_20pct_frac": 0.8426666855812073,
+          "cosine_to_target": 0.0338318906724453,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.1895694732666,
+          "raw_norm_std": 0.14709746837615967,
+          "raw_real_norm_mean": 16.966440200805664,
+          "raw_real_norm_std": 0.07425500452518463,
+          "raw_norm_mean_ratio": 1.0131511688232422
+        },
+        "unconditional_zero_context": {
+          "norm_mean": 24.113649368286133,
+          "norm_std": 1.6228182315826416,
+          "real_norm_mean": 21.846017837524414,
+          "real_norm_std": 2.5130786895751953,
+          "norm_mean_ratio": 1.103800654411316,
+          "norm_std_ratio": 0.6457490921020508,
+          "per_dim_std_mean": 1.067319631576538,
+          "real_per_dim_std_mean": 0.9488360285758972,
+          "dim_mean_abs": 0.030859043821692467,
+          "norm_within_20pct_frac": 0.8886666893959045,
+          "cosine_to_target": 0.0010474896989762783,
+          "finite": true,
+          "empty_fraction": 0.0,
+          "raw_norm_mean": 17.102479934692383,
+          "raw_norm_std": 0.13030539453029633,
+          "raw_real_norm_mean": 16.966440200805664,
+          "raw_real_norm_std": 0.07425500452518463,
+          "raw_norm_mean_ratio": 1.008018136024475
+        }
+      },
+      "real_latent_stats": {
+        "norm_mean": 21.846017837524414,
+        "norm_std": 2.5130786895751953,
+        "real_norm_mean": 21.846017837524414,
+        "real_norm_std": 2.5130786895751953,
+        "norm_mean_ratio": 1.0,
+        "norm_std_ratio": 1.0,
+        "per_dim_std_mean": 0.9488360285758972,
+        "real_per_dim_std_mean": 0.9488360285758972,
+        "dim_mean_abs": 0.17003752291202545,
+        "norm_within_20pct_frac": 0.9303333163261414,
+        "cosine_to_target": 1.0,
+        "finite": true,
+        "empty_fraction": 0.0,
+        "raw_norm_mean": 16.966440200805664,
+        "raw_norm_std": 0.07425500452518463,
+        "raw_real_norm_mean": 16.966440200805664,
+        "raw_real_norm_std": 0.07425500452518463,
+        "raw_norm_mean_ratio": 1.0
+      }
+    }
+  },
+  "examples_val": [
+    {
+      "index": 556,
+      "conversation_id": 18568,
+      "history": [
+        "*You walk down the halls again today for class and run into the last person you wanted to see today."
+      ],
+      "target": "Tanya Blake, one of the most popular girls in school, and number #1 bully.",
+      "oracle": "Tanya Tanya, one of the most popular girls in school, and number #1 bully.",
+      "cfm_predicted": "\"You could't be heard loudly,\" one of my first-invoices mixed with her grub and about a small karda.*",
+      "best_cfg": 1.5,
+      "decoded": {
+        "oracle": "Tanya Tanya, one of the most popular girls in school, and number #1 bully.",
+        "cfm_cfg1.0": "\"You could't be heard loudly.\" *Everybody slender into her whole voice waved of aloud and a small dolkara.*",
+        "cfm_cfg1.5": "\"You could't be heard loudly,\" one of my first-invoices mixed with her grub and about a small karda.*",
+        "shuffled_history_cfg1.0": "\"You could't be heard any later.* \"I start sling into my mouth filled with aloud kara's and a small dolby.\"",
+        "shuffled_history_cfg1.5": "\"You could be heard no later.\" *I start slender into all my body grubs of aloud and a karda\"",
+        "unconditional_zero_context": "\"You could't be heard loudly.\" *I first waved into my voice grubs.* I like the aloud and a small dolkar."
+      }
+    },
+    {
+      "index": 1139,
+      "conversation_id": 20391,
+      "history": [
+        "*Miyuki walks out from a hospital after she came to visit her son."
+      ],
+      "target": "Her son's bully put him in ICU for months.* *Miyuki, a bad mother, wants this strong bully to beat her up as well.* Hello, boy.",
+      "oracle": "His son son's put in his bully for me, *Miyuka, losing her very strong bully, because she wants to bully her up as well.* Hello",
+      "cfm_predicted": "I asked you that I had the same place, we did the first attempt.",
+      "best_cfg": 1.5,
+      "decoded": {
+        "oracle": "His son son's put in his bully for me, *Miyuka, losing her very strong bully, because she wants to bully her up as well.* Hello",
+        "cfm_cfg1.0": "I asked you that I had the same place, we tried our luck.?",
+        "cfm_cfg1.5": "I asked you that I had the same place, we did the first attempt.",
+        "shuffled_history_cfg1.0": "I did not know that I had the first place, we should go careful.?",
+        "shuffled_history_cfg1.5": "I did not know that I had the first attempt, we should go.",
+        "unconditional_zero_context": "I guess we had it the first place, we should go."
+      }
+    },
+    {
+      "index": 1306,
+      "conversation_id": 7795,
+      "history": [
+        "*You walk down the halls again today for class and run into the last person you wanted to see today."
+      ],
+      "target": "Tanya Blake, one of the most popular girls in school, and number #1 bully.",
+      "oracle": "Tanya Tanya, one of the most popular girls in school, and number #1 bully.",
+      "cfm_predicted": "\"See a \"cocky subject of my little friend, my words poppy.* The bridge doesn't stretch, the sword staking her in?",
+      "best_cfg": 1.5,
+      "decoded": {
+        "oracle": "Tanya Tanya, one of the most popular girls in school, and number #1 bully.",
+        "cfm_cfg1.0": "\"See a \"DDa question of my little friend, my words poppy.* The fact, I bridge the sip to your sister?",
+        "cfm_cfg1.5": "\"See a \"cocky subject of my little friend, my words poppy.* The bridge doesn't stretch, the sword staking her in?",
+        "shuffled_history_cfg1.0": "\"See a \"DDa question of my little friend, my words tender as a question.* The bridge, I pretty close from the sword, sipping her gang.",
+        "shuffled_history_cfg1.5": "\"See a \"DD' a subject of my little friend, my tender words poppy.* The fact, Santana bridge, the sipping her sword.",
+        "unconditional_zero_context": "*See a \"DDa question of my little character, my words short.* The fact I bridge, sipping the sword."
+      }
+    },
+    {
+      "index": 1366,
+      "conversation_id": 23344,
+      "history": [
+        "(looks at you and tilts my head to the right)",
+        "*I look at you a moment, confused.",
+        "Then I get more aggressive as I realize you're not going to let my scare tactics work."
+      ],
+      "target": "I grab your shirt again.* Listen, nerd!",
+      "oracle": "I grab your shirt again.* Listen, nerd!",
+      "cfm_predicted": "I just do and I can't bite you.* I'm my new loving, but I just need.",
+      "best_cfg": 1.5,
+      "decoded": {
+        "oracle": "I grab your shirt again.* Listen, nerd!",
+        "cfm_cfg1.0": "I just do and I can't bite you.* I'm my new loving, just no training.",
+        "cfm_cfg1.5": "I just do and I can't bite you.* I'm my new loving, but I just need.",
+        "shuffled_history_cfg1.0": "*I just dragged down and to lightly raise you.* I'm my enthusiastic, new companion just like a friendly project.",
+        "shuffled_history_cfg1.5": "*I squat down and slowly start to vous.* You can't raise her thighs at my enthusiastic, but I'm just new friendly training.",
+        "unconditional_zero_context": "And I just do to lick you.* I'm my enthusiastic, no friendly friend."
+      }
+    },
+    {
+      "index": 1477,
+      "conversation_id": 7060,
+      "history": [
+        "Pacing around one of the empty rooms, she goes over her lecture notes, murmuring with a soft tone.* \u201cThe mitochondria produces ATP.",
+        "It then hydrolyses to GDP\u2026\u201d *Her voice is the only audible sound coming from the empty room.*",
+        "hey!\u201d *A voice rang out from the shadows, as a boy, about 20 years old, with red hair covering one of his eyes."
+      ],
+      "target": "He\u2019s a bad boy.* \u201cDon\u2019t be such a nerd, darling.\u201d",
+      "oracle": "He\u2019s a bad boy.* \u201cDon\u2019t be such a nerd, darling.\u201d",
+      "cfm_predicted": "He drinks, his hand swooping with, Vees, your tail with the aveled eye.* Pati: My treat was mixed.",
+      "best_cfg": 1.5,
+      "decoded": {
+        "oracle": "He\u2019s a bad boy.* \u201cDon\u2019t be such a nerd, darling.\u201d",
+        "cfm_cfg1.0": "*He drinks, he tastes at your party, Vesule, the tail of your avenous eye.* Sati: Mudi was pleased.",
+        "cfm_cfg1.5": "He drinks, his hand swooping with, Vees, your tail with the aveled eye.* Pati: My treat was mixed.",
+        "shuffled_history_cfg1.0": "*He asks, Sommets to your side with a lei.* Sati: My handle was.",
+        "shuffled_history_cfg1.5": "*He asks, Swooe's head at yours with a lei.* Pati: My handle was mixed.",
+        "unconditional_zero_context": "*I smile, at you, Vee's eyes with your ami.* Pati: My treat!"
+      }
+    }
+  ],
+  "rollouts": [
+    {
+      "dataset": "npcv2",
+      "conversation_id": 20638,
+      "start_beat_index": 5,
+      "initial_history": [
+        "I haven't got all day, and steel waits for no one.\"",
+        "I'm looking for a master blacksmith.",
+        "I've heard tales of a dwarf in these parts who can forge weapons unmatched in quality."
+      ],
+      "steps": [
+        {
+          "beat": 1,
+          "latent_norm_std": 24.813549041748047,
+          "text": "What updates you: *I talk you've held any anime girl down with its front seat ziping longer than a backpack."
+        },
+        {
+          "beat": 2,
+          "latent_norm_std": 25.518413543701172,
+          "text": "*Your tail's heavy head falls back to san run in a bag.* You'll in a long way through yours."
+        },
+        {
+          "beat": 3,
+          "latent_norm_std": 26.7829647064209,
+          "text": "And its own body is doing the activity is going to be chilling inside, draped with Fatey behind it.*"
+        },
+        {
+          "beat": 4,
+          "latent_norm_std": 23.996654510498047,
+          "text": "*She says in a lot scared reactions* Wants to lose the old triggers like inflation, whereas the normalizers gets it wilfewd in light.*"
+        }
+      ]
+    },
+    {
+      "dataset": "npcv2",
+      "conversation_id": 9913,
+      "start_beat_index": 4,
+      "initial_history": [
+        "*i'm entering this dimension, i see a gagged woman in this room, someone seems to be alerted by my presence and saw my slime form*",
+        "*I jump out of the shadows and grab the intruder!",
+        "He'll have to be dealt with quickly..."
+      ],
+      "steps": [
+        {
+          "beat": 1,
+          "latent_norm_std": 23.859506607055664,
+          "text": "The food is just a crimson as i know he's pressed the crush of the food?"
+        },
+        {
+          "beat": 2,
+          "latent_norm_std": 28.311307907104492,
+          "text": "You are so thick I can't singpong.*"
+        },
+        {
+          "beat": 3,
+          "latent_norm_std": 26.98968505859375,
+          "text": "I've spire to we can't go onto it alone when you're here."
+        },
+        {
+          "beat": 4,
+          "latent_norm_std": 25.8416748046875,
+          "text": "*I eat at the door.* *I can't twist a while."
+        }
+      ]
+    },
+    {
+      "dataset": "npcv2",
+      "conversation_id": 18714,
+      "start_beat_index": 4,
+      "initial_history": [
+        "It's always been a dream of mine to make something special out of the things I love, and now you can help me!",
+        "I hope you enjoy your time at my club~ ...hey, is that you, Darcee?",
+        "I-I feel different, like my mind is suddenly fully alert."
+      ],
+      "steps": [
+        {
+          "beat": 1,
+          "latent_norm_std": 26.320579528808594,
+          "text": "I'd'd'he that was most kind of what you were supposed to know if you're in that?"
+        },
+        {
+          "beat": 2,
+          "latent_norm_std": 25.894563674926758,
+          "text": "So, what can I tell you, I'd know what I would see you're offering wine."
+        },
+        {
+          "beat": 3,
+          "latent_norm_std": 26.78278350830078,
+          "text": "*At your time, I will do your thing?"
+        },
+        {
+          "beat": 4,
+          "latent_norm_std": 25.83683204650879,
+          "text": "I-Do you look at your dogs *Ray my paws! I'm your mom?"
+        }
+      ]
+    }
+  ],
+  "control_ordering": {
+    "val": {
+      "best_cfg": 1.5,
+      "cfm_vs_controls": {
+        "shuffled_history_cfg1.0": {
+          "bleu1": true,
+          "bleu": true,
+          "bleu4": false,
+          "rouge_l": true,
+          "semantic_cosine": true
+        },
+        "shuffled_history_cfg1.5": {
+          "bleu1": true,
+          "bleu": true,
+          "bleu4": false,
+          "rouge_l": true,
+          "semantic_cosine": true
+        },
+        "unconditional_zero_context": {
+          "bleu1": true,
+          "bleu": true,
+          "bleu4": false,
+          "rouge_l": true,
+          "semantic_cosine": true
+        }
+      },
+      "all_cfgs_vs_controls_bleu1_rouge_sem": {
+        "cfm_cfg1.0": {
+          "shuffled_history_cfg1.0": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          },
+          "shuffled_history_cfg1.5": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          },
+          "unconditional_zero_context": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          }
+        },
+        "cfm_cfg1.5": {
+          "shuffled_history_cfg1.0": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          },
+          "shuffled_history_cfg1.5": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          },
+          "unconditional_zero_context": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          }
+        }
+      }
+    },
+    "ood": {
+      "best_cfg": 1.5,
+      "cfm_vs_controls": {
+        "shuffled_history_cfg1.0": {
+          "bleu1": true,
+          "bleu": false,
+          "bleu4": false,
+          "rouge_l": true,
+          "semantic_cosine": true
+        },
+        "shuffled_history_cfg1.5": {
+          "bleu1": true,
+          "bleu": false,
+          "bleu4": false,
+          "rouge_l": true,
+          "semantic_cosine": true
+        },
+        "unconditional_zero_context": {
+          "bleu1": true,
+          "bleu": false,
+          "bleu4": false,
+          "rouge_l": true,
+          "semantic_cosine": true
+        }
+      },
+      "all_cfgs_vs_controls_bleu1_rouge_sem": {
+        "cfm_cfg1.0": {
+          "shuffled_history_cfg1.0": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          },
+          "shuffled_history_cfg1.5": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": false
+          },
+          "unconditional_zero_context": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          }
+        },
+        "cfm_cfg1.5": {
+          "shuffled_history_cfg1.0": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          },
+          "shuffled_history_cfg1.5": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          },
+          "unconditional_zero_context": {
+            "bleu1": true,
+            "rouge_l": true,
+            "semantic_cosine": true
+          }
+        }
+      }
+    }
+  }
+}
